@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALBRACHAR — 4K Brand Identity System</title>
+  <style>
+    :root {
+      --navy: #101827;
+      --blue: #2563EB;
+      --orange: #F59E0B;
+      --white: #FFFFFF;
+      --slate-50: #F8FAFC;
+      --slate-100: #F1F5F9;
+      --slate-200: #E2E8F0;
+      --slate-500: #64748B;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--slate-100);
+      color: var(--navy);
+      line-height: 1.5;
+    }
+    header {
+      background: var(--white);
+      border-bottom: 1px solid var(--slate-200);
+      padding: 20px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    header img { height: 52px; display: block; }
+    .badge {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+    main {
+      max-width: 1320px;
+      margin: 36px auto;
+      padding: 0 24px 64px;
+      display: grid;
+      gap: 28px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--slate-200);
+      border-radius: 16px;
+      padding: 28px;
+    }
+    .card.dark { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .card.black { background: #000000; border-color: #000000; color: var(--white); }
+    .label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 20px;
+    }
+    .card.dark .label, .card.black .label { color: #94A3B8; }
+    .showcase {
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+    .showcase img { max-width: 100%; height: auto; max-height: 240px; }
+    .icon-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+    .icon-tile {
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--slate-200);
+      background: var(--slate-50);
+    }
+    .icon-tile.dark { background: var(--navy); border-color: var(--navy); color: var(--white); }
+    .icon-tile.black { background: #000000; border-color: #000000; color: var(--white); }
+    .icon-tile img { width: 88px; height: 88px; }
+    .icon-tile span { font-size: 12px; font-weight: 600; }
+    .linkedin-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-around;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+    .li-square {
+      width: 220px;
+      height: 220px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid var(--slate-200);
+    }
+    .li-square img { width: 100%; height: 100%; display: block; }
+    .li-circle {
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid var(--slate-200);
+    }
+    .li-circle img { width: 100%; height: 100%; display: block; }
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+    .swatch {
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid var(--slate-200);
+      cursor: pointer;
+    }
+    .swatch strong { display: block; font-size: 14px; margin-bottom: 4px; }
+    .swatch code { font-size: 12px; opacity: 0.85; }
+    .files-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 10px;
+      font-size: 13px;
+    }
+    .files-list a {
+      color: var(--blue);
+      text-decoration: none;
+      padding: 8px 12px;
+      background: var(--slate-50);
+      border: 1px solid var(--slate-200);
+      border-radius: 8px;
+      display: block;
+    }
+    .files-list a:hover { background: #EFF6FF; border-color: #93C5FD; }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="svg/albrachar-logo-horizontal-light.svg" alt="ALBRACHAR" />
+    <span class="badge">4K Corporate Brand Identity System</span>
+  </header>
+
+  <main>
+    <section class="grid-2">
+      <div class="card">
+        <div class="label">01 · Primary Logo — Light Background (4K 4096×4096)</div>
+        <div class="showcase">
+          <img src="svg/albrachar-logo-light.svg" alt="ALBRACHAR Light Logo" />
+        </div>
+      </div>
+      <div class="card dark">
+        <div class="label">02 · Primary Logo — Dark Background (4K 4096×4096)</div>
+        <div class="showcase">
+          <img src="svg/albrachar-logo-dark-transparent.svg" alt="ALBRACHAR Dark Logo" />
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="label">03 · Horizontal Lockup — Light (4K 3840px)</div>
+        <div class="showcase" style="min-height:130px;">
+          <img src="svg/albrachar-logo-horizontal-light.svg" alt="ALBRACHAR Horizontal Light" style="max-height:100px;" />
+        </div>
+      </div>
+      <div class="card dark">
+        <div class="label">04 · Horizontal Lockup — Dark (4K 3840px)</div>
+        <div class="showcase" style="min-height:130px;">
+          <img src="svg/albrachar-logo-horizontal-dark-transparent.svg" alt="ALBRACHAR Horizontal Dark" style="max-height:100px;" />
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="label">05 · Monochrome — Pure Black (#000000)</div>
+        <div class="showcase">
+          <img src="svg/albrachar-logo-mono-black.svg" alt="ALBRACHAR Monochrome Black" />
+        </div>
+      </div>
+      <div class="card black">
+        <div class="label">06 · Monochrome — Pure White (#FFFFFF)</div>
+        <div class="showcase">
+          <img src="svg/albrachar-logo-mono-white.svg" alt="ALBRACHAR Monochrome White" />
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">07 · Standalone Monogram System (4K 4096×4096)</div>
+      <div class="icon-row">
+        <div class="icon-tile">
+          <img src="svg/albrachar-monogram-light.svg" alt="Monogram Light" />
+          <span>Light Surface</span>
+        </div>
+        <div class="icon-tile dark">
+          <img src="svg/albrachar-monogram-dark.svg" alt="Monogram Dark" />
+          <span>Dark Surface</span>
+        </div>
+        <div class="icon-tile">
+          <img src="svg/albrachar-monogram-mono-black.svg" alt="Monogram Mono Black" />
+          <span>Mono Black</span>
+        </div>
+        <div class="icon-tile black">
+          <img src="svg/albrachar-monogram-mono-white.svg" alt="Monogram Mono White" />
+          <span>Mono White</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid-2">
+      <div class="card">
+        <div class="label">08 · LinkedIn Profile Picture (4K 4096×4096 · Circular Crop)</div>
+        <div class="linkedin-wrap">
+          <div>
+            <div class="li-square"><img src="svg/albrachar-linkedin-avatar.svg" alt="LinkedIn 1:1 Square" /></div>
+            <p style="font-size:12px;color:var(--slate-500);margin-top:8px;text-align:center;">1:1 Source Upload (4096×4096)</p>
+          </div>
+          <div>
+            <div class="li-circle"><img src="svg/albrachar-linkedin-avatar.svg" alt="LinkedIn Circular Crop" /></div>
+            <p style="font-size:12px;color:var(--slate-500);margin-top:8px;text-align:center;">Circular Crop Preview</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="label">Color Palette</div>
+        <div class="swatches">
+          <div class="swatch" style="background:#101827;color:#FFFFFF;" onclick="navigator.clipboard.writeText('#101827')">
+            <strong>Midnight Navy</strong><code>#101827</code>
+          </div>
+          <div class="swatch" style="background:#2563EB;color:#FFFFFF;" onclick="navigator.clipboard.writeText('#2563EB')">
+            <strong>Electric Blue</strong><code>#2563EB</code>
+          </div>
+          <div class="swatch" style="background:#F59E0B;color:#101827;" onclick="navigator.clipboard.writeText('#F59E0B')">
+            <strong>Warm Orange</strong><code>#F59E0B</code>
+          </div>
+          <div class="swatch" style="background:#FFFFFF;color:#101827;" onclick="navigator.clipboard.writeText('#FFFFFF')">
+            <strong>Pure White</strong><code>#FFFFFF</code>
+          </div>
+        </div>
+        <p style="font-size:13px;color:var(--slate-500);margin-top:18px;">
+          Reconstructed mathematically from your prototype into pure vector paths with uniform stroke weights, exact negative-space knockouts, and 4K (4096×4096 &amp; 3840×2160) raster exports.
+        </p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="label">4K Production Deliverables</div>
+      <div class="files-list">
+        <a href="png/albrachar-logo-light-4k.png">png/albrachar-logo-light-4k.png (4096×4096)</a>
+        <a href="png/albrachar-logo-dark-4k.png">png/albrachar-logo-dark-4k.png (4096×4096)</a>
+        <a href="png/albrachar-logo-horizontal-light-4k.png">png/albrachar-logo-horizontal-light-4k.png (3840px)</a>
+        <a href="png/albrachar-logo-horizontal-dark-4k.png">png/albrachar-logo-horizontal-dark-4k.png (3840px)</a>
+        <a href="png/albrachar-logo-mono-black-4k.png">png/albrachar-logo-mono-black-4k.png (4096×4096)</a>
+        <a href="png/albrachar-logo-mono-white-4k.png">png/albrachar-logo-mono-white-4k.png (4096×4096)</a>
+        <a href="png/albrachar-monogram-light-4k.png">png/albrachar-monogram-light-4k.png (4096×4096)</a>
+        <a href="png/albrachar-monogram-dark-4k.png">png/albrachar-monogram-dark-4k.png (4096×4096)</a>
+        <a href="png/albrachar-linkedin-profile-4k.png">png/albrachar-linkedin-profile-4k.png (4096×4096)</a>
+        <a href="png/albrachar-brand-sheet-4k.png">png/albrachar-brand-sheet-4k.png (3840×2160)</a>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

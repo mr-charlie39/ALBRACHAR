@@ -1,0 +1,150 @@
+@import "tailwindcss";
+
+:root {
+  /* ALBRACHAR Brochure PDF Color System + Crisp White Canvas */
+  --color-bg: #ffffff;
+  --color-bg-soft: #ebf6ff; /* Brochure Sky Ice Blue */
+  --color-surface: #ffffff;
+  --color-surface-raised: #f1f5f9;
+
+  /* Brochure Brand Solids */
+  --color-royal: #0a24b5; /* Brochure Royal Electric Blue */
+  --color-teal: #0b4646; /* Brochure Deep Forest Teal */
+  --color-cyan: #00d4c8; /* Brochure Bright Cyan / Aqua */
+  --color-amber: #f5b700; /* Brochure Warm Golden Amber */
+  --color-violet: #5b4fe9; /* Brochure Indigo / Violet */
+  --color-navy: #0a194e; /* Brochure Deep Midnight Navy */
+
+  /* Typography */
+  --color-text: #0a194e;
+  --color-muted: #475569;
+
+  /* Borders & Accents */
+  --color-border: rgba(10, 25, 78, 0.12);
+  --color-border-strong: rgba(10, 25, 78, 0.24);
+  --color-primary: #0a24b5;
+  --color-primary-bright: #1d4ed8;
+  --color-accent: #f5b700;
+  --color-success: #059669;
+
+  /* Motion Tokens */
+  --motion-fast: 160ms;
+  --motion-normal: 240ms;
+  --motion-slow: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@theme inline {
+  --color-background: var(--color-bg);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-heading);
+  --font-mono: var(--font-mono);
+}
+
+html {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  line-height: 1.65;
+  overflow-x: clip; /* Preserves sticky positioning while preventing horizontal scroll */
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-heading), system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: var(--font-mono), monospace;
+}
+
+/* Crisp Technical Grid Background Utility */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(10, 36, 181, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10, 36, 181, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.bg-tech-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Continuous Horizontal Marquee Animations */
+@keyframes marquee-left {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.animate-marquee-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+}
+
+.animate-marquee-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 40s linear infinite;
+}
+
+.marquee-container:hover .animate-marquee-left,
+.marquee-container:hover .animate-marquee-right {
+  animation-play-state: paused;
+}
+
+/* Focus Ring Standard */
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+/* Mandatory Reduced-Motion Policy */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .animate-marquee-left,
+  .animate-marquee-right {
+    animation: none !important;
+  }
+  [data-parallax],
+  [data-scroll-pinned] {
+    transform: none !important;
+  }
+}

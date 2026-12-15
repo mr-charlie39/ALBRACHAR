@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="ALBRACHAR Logo">
+  <g transform="translate(185.60, 72.00) scale(6.800)">
+  <defs>
+    <mask id="stk_navy_foot_s1">
+      <rect x="-20" y="-20" width="140" height="140" fill="white"/>
+      <line x1="55.5" y1="82" x2="41" y2="60" stroke="black" stroke-width="11.40" stroke-linecap="square"/>
+      <rect x="0" y="85.1" width="100" height="20" fill="black"/>
+    </mask>
+    <mask id="stk_b_outer_s1">
+      <rect x="-20" y="-20" width="140" height="140" fill="white"/>
+      <line x1="38" y1="17" x2="48" y2="40" stroke="black" stroke-width="11.40" stroke-linecap="square"/>
+    </mask>
+    <mask id="stk_blue_s1">
+      <rect x="-20" y="-20" width="140" height="140" fill="white"/>
+      <line x1="38" y1="17" x2="57.5" y2="62" stroke="black" stroke-width="11.40" stroke-linecap="square"/>
+      <rect x="0" y="85.1" width="100" height="20" fill="black"/>
+      <circle cx="58.80" cy="48.50" r="6.70" fill="black"/>
+    </mask>
+  </defs>
+  <g>
+    <path d="M 57.5 62 L 38 17 L 11 82 L 21 82 L 43 67" fill="none" stroke="#101827" stroke-width="6.20" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="10" mask="url(#stk_navy_foot_s1)"/>
+    <path d="M 55.5 82 L 38 55.5 L 51 25.8 L 65 25.8 A 7.2 7.2 0 0 1 65 40.2 L 65 56.8 A 8.2 8.2 0 0 1 65 73.2 L 49.69 73.2" fill="none" stroke="#2563EB" stroke-width="6.20" stroke-linecap="butt" stroke-linejoin="round" mask="url(#stk_blue_s1)"/>
+    <path d="M 43 17 L 65 17 A 16 16 0 0 1 69 48.5 A 17 17 0 0 1 65 82 L 54 82" fill="none" stroke="#101827" stroke-width="6.20" stroke-linecap="butt" stroke-linejoin="round" mask="url(#stk_b_outer_s1)"/>
+    <circle cx="58.80" cy="48.50" r="4.10" fill="#F59E0B"/>
+  </g>
+  </g>
+  <g transform="translate(179.13, 820.00)">
+  <g transform="translate(0.00, 0.00)" aria-label="ALBRACHAR">
+    <path d="M15 0 295 706H437L714 0H548L336 586H393L178 0ZM174 128V256H559V128Z" fill="#101827" transform="translate(0.00, 0) scale(0.096317, -0.096317)"/>
+    <path d="M68 0V706H225V0ZM189 0V138H538V0Z" fill="#101827" transform="translate(79.85, 0) scale(0.096317, -0.096317)"/>
+    <path d="M188 0V122H354Q400 122 426.0 149.0Q452 176 452 215Q452 242 440.0 263.0Q428 284 406.5 296.0Q385 308 354 308H188V427H341Q380 427 404.0 446.5Q428 466 428 506Q428 545 404.0 564.5Q380 584 341 584H188V706H371Q439 706 486.5 681.0Q534 656 559.0 614.0Q584 572 584 521Q584 456 542.0 411.0Q500 366 418 349L422 402Q511 385 559.5 333.0Q608 281 608 205Q608 147 579.5 100.5Q551 54 497.5 27.0Q444 0 369 0ZM68 0V706H223V0Z" fill="#101827" transform="translate(143.51, 0) scale(0.096317, -0.096317)"/>
+    <path d="M188 291V407H337Q384 407 409.5 431.0Q435 455 435 496Q435 534 410.0 559.0Q385 584 338 584H188V706H356Q426 706 479.0 679.5Q532 653 562.0 606.0Q592 559 592 498Q592 436 562.0 389.5Q532 343 478.0 317.0Q424 291 351 291ZM68 0V706H225V0ZM452 0 232 304 376 343 638 0Z" fill="#101827" transform="translate(214.88, 0) scale(0.096317, -0.096317)"/>
+    <path d="M15 0 295 706H437L714 0H548L336 586H393L178 0ZM174 128V256H559V128Z" fill="#101827" transform="translate(287.31, 0) scale(0.096317, -0.096317)"/>
+    <path d="M403 -11Q324 -11 256.5 16.5Q189 44 138.5 94.0Q88 144 60.0 210.5Q32 277 32 354Q32 431 60.0 497.5Q88 564 138.0 613.0Q188 662 255.5 689.5Q323 717 402 717Q486 717 551.5 690.0Q617 663 666 616L561 510Q533 540 493.5 557.0Q454 574 402 574Q356 574 317.5 558.5Q279 543 251.5 514.0Q224 485 208.5 444.0Q193 403 193 354Q193 304 208.5 263.0Q224 222 251.5 193.0Q279 164 317.5 148.0Q356 132 402 132Q456 132 496.0 149.0Q536 166 565 196L671 90Q620 43 554.5 16.0Q489 -11 403 -11Z" fill="#101827" transform="translate(367.16, 0) scale(0.096317, -0.096317)"/>
+    <path d="M68 0V706H225V0ZM505 0V706H663V0ZM162 295V431H557V295Z" fill="#101827" transform="translate(443.16, 0) scale(0.096317, -0.096317)"/>
+    <path d="M15 0 295 706H437L714 0H548L336 586H393L178 0ZM174 128V256H559V128Z" fill="#101827" transform="translate(523.10, 0) scale(0.096317, -0.096317)"/>
+    <path d="M188 291V407H337Q384 407 409.5 431.0Q435 455 435 496Q435 534 410.0 559.0Q385 584 338 584H188V706H356Q426 706 479.0 679.5Q532 653 562.0 606.0Q592 559 592 498Q592 436 562.0 389.5Q532 343 478.0 317.0Q424 291 351 291ZM68 0V706H225V0ZM452 0 232 304 376 343 638 0Z" fill="#101827" transform="translate(602.95, 0) scale(0.096317, -0.096317)"/>
+  </g>
+  </g>
+</svg>
