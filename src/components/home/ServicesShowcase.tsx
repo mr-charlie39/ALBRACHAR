@@ -341,45 +341,90 @@ export function ServicesShowcase({ services }: { services: ServiceItem[] }) {
         </div>
       )}
 
-      {/* Complete 12-Service Directory Grid with Sharp 3D Icons */}
-      <div>
-        <div className="mb-6 flex items-center justify-between">
+      {/* Complete 12-Service Directory — Dual-Row Horizontal Flow (Pauses on Hover) */}
+      <div className="space-y-5 overflow-hidden">
+        <div className="flex items-center justify-between">
           <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-[#475569]">
-            Complete 12-Service Directory
+            Complete 12-Service Directory (Hover any card to pause)
           </h3>
         </div>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((service, idx) => {
-            const Icon = iconMap[service.iconName] ?? Globe;
-            const tone = iconTones[idx % iconTones.length];
-            return (
-              <Link
-                key={service.slug}
-                href={`/services/${service.slug}`}
-                className="group flex flex-col justify-between rounded-2xl border-2 border-[#0A194E]/15 bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#0A194E] hover:shadow-[4px_4px_0px_#0A24B5]"
-              >
-                <div className="space-y-3.5">
-                  <div className="flex items-center justify-between">
-                    <SharpIcon3D icon={Icon} tone={tone} size="sm" />
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#475569]">
-                      {service.categoryGroup.split(" ")[0]}
-                    </span>
-                  </div>
-                  <h4 className="font-heading text-base font-bold text-[#0A194E] group-hover:text-[#0A24B5]">
-                    {service.title}
-                  </h4>
-                  <p className="line-clamp-2 text-xs leading-relaxed text-[#475569] sm:text-sm">
-                    {service.shortOutcome}
-                  </p>
-                </div>
 
-                <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#0A24B5]">
-                  <span>View capability</span>
-                  <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
-                </div>
-              </Link>
-            );
-          })}
+        {/* Row 1: Services 1–6 flowing left */}
+        <div className="marquee-container overflow-hidden py-1.5">
+          <div className="animate-marquee-left gap-5">
+            {[...services.slice(0, 6), ...services.slice(0, 6)].map(
+              (service, idx) => {
+                const Icon = iconMap[service.iconName] ?? Globe;
+                const tone = iconTones[idx % iconTones.length];
+                return (
+                  <Link
+                    key={`row1-${service.slug}-${idx}`}
+                    href={`/services/${service.slug}`}
+                    className="group flex w-[300px] shrink-0 flex-col justify-between rounded-2xl border-2 border-[#0A194E] bg-white p-5 shadow-[4px_4px_0px_#0A194E] transition-all duration-200 hover:-translate-y-1 hover:shadow-[5px_5px_0px_#0A24B5] sm:w-[340px]"
+                  >
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-between">
+                        <SharpIcon3D icon={Icon} tone={tone} size="sm" />
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#475569]">
+                          {service.categoryGroup.split(" ")[0]}
+                        </span>
+                      </div>
+                      <h4 className="font-heading text-base font-bold text-[#0A194E] group-hover:text-[#0A24B5]">
+                        {service.title}
+                      </h4>
+                      <p className="line-clamp-2 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                        {service.shortOutcome}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#0A24B5]">
+                      <span>View capability</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                );
+              }
+            )}
+          </div>
+        </div>
+
+        {/* Row 2: Services 7–12 flowing right */}
+        <div className="marquee-container overflow-hidden py-1.5">
+          <div className="animate-marquee-right gap-5">
+            {[...services.slice(6), ...services.slice(6)].map(
+              (service, idx) => {
+                const Icon = iconMap[service.iconName] ?? Globe;
+                const tone = iconTones[(idx + 2) % iconTones.length];
+                return (
+                  <Link
+                    key={`row2-${service.slug}-${idx}`}
+                    href={`/services/${service.slug}`}
+                    className="group flex w-[300px] shrink-0 flex-col justify-between rounded-2xl border-2 border-[#0A194E] bg-white p-5 shadow-[4px_4px_0px_#0A24B5] transition-all duration-200 hover:-translate-y-1 hover:shadow-[5px_5px_0px_#00D4C8] sm:w-[340px]"
+                  >
+                    <div className="space-y-3.5">
+                      <div className="flex items-center justify-between">
+                        <SharpIcon3D icon={Icon} tone={tone} size="sm" />
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#475569]">
+                          {service.categoryGroup.split(" ")[0]}
+                        </span>
+                      </div>
+                      <h4 className="font-heading text-base font-bold text-[#0A194E] group-hover:text-[#0A24B5]">
+                        {service.title}
+                      </h4>
+                      <p className="line-clamp-2 text-xs leading-relaxed text-[#475569] sm:text-sm">
+                        {service.shortOutcome}
+                      </p>
+                    </div>
+
+                    <div className="mt-4 flex items-center gap-1.5 text-xs font-bold text-[#0A24B5]">
+                      <span>View capability</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                );
+              }
+            )}
+          </div>
         </div>
       </div>
     </SectionShell>
