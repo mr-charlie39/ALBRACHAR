@@ -1191,7 +1191,7 @@ export const fallbackTeamMembers: CatalogTeamMember[] = [
     name: "Muhammad Ali Abid",
     role: "Founder & Chief Executive Officer (CEO)",
     tagline: "Full-Stack Software Engineer · AI Systems Architect · Technical Leadership",
-    bio: "Founder & CEO of ALBRACHAR, leading software architecture, full-stack engineering, and AI systems delivery. Pursuing BS Software Engineering at the University of Gujrat (Class of 2029) with a 4.00/4.00 CGPA (91.38% aggregate, 1st Batch Position across 37 credit hours and 16 Grade-A courses), 100% Merit Scholarship recipient, and Chief Minister's Laptop Scheme awardee. Serves as Head of the Tech Club and Information Secretary of the Software Engineering Society, with industry experience across Zyphora Sattar Tech Solutions, VisionBird, CodeAlpha, Arch Technologies, and Apexcify.",
+    bio: "Founder & CEO of ALBRACHAR, leading software architecture, full-stack engineering, and AI systems delivery. Pursuing BS Software Engineering at the University of Gujrat (4.00/4.00 CGPA, 1st Batch Position, 100% Merit Scholar) and serving as Head of Tech Club, with industry experience across Zyphora Sattar Tech Solutions, VisionBird, and CodeAlpha.",
     avatarUrl: "/team/muhammad-ali-abid.png",
     isFounder: true,
     sortOrder: 1,
