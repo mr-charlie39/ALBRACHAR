@@ -8,9 +8,9 @@ import { Reveal } from "@/components/animations/Reveal";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Services & Capabilities | ALBRACHAR.DEV",
+  title: "Services & Capabilities | ALBRACHAR",
   description:
-    "Explore ALBRACHAR.DEV's 12 core capabilities across Software & Web Development, AI Solutions, Enterprise ERP/CRM, and Digital Growth.",
+    "Explore ALBRACHAR's 12 core capabilities across Software & Web Development, AI Solutions, Enterprise ERP/CRM, and Digital Growth.",
 };
 
 const categoryGroups = [

@@ -6,9 +6,9 @@ import { PortfolioFilterGrid } from "@/components/portfolio/PortfolioFilterGrid"
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Portfolio & Case Studies | ALBRACHAR.DEV",
+  title: "Portfolio & Case Studies | ALBRACHAR",
   description:
-    "Explore ALBRACHAR.DEV's 11 projects across AI, web applications, enterprise ERP, mobile prototypes, and experimental R&D.",
+    "Explore ALBRACHAR's 11 projects across AI, web applications, enterprise ERP, mobile prototypes, and experimental R&D.",
 };
 
 export default async function WorkPage() {

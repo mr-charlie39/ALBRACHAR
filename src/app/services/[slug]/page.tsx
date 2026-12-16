@@ -19,7 +19,7 @@ export async function generateMetadata({
     .catch(() => null);
 
   if (!service) {
-    return { title: "Service Not Found | ALBRACHAR.DEV" };
+    return { title: "Service Not Found | ALBRACHAR" };
   }
 
   return {

@@ -7,7 +7,7 @@ import { Reveal } from "@/components/animations/Reveal";
 
 const faqs = [
   {
-    q: "What services does ALBRACHAR.DEV provide?",
+    q: "What services does ALBRACHAR provide?",
     a: "We deliver 12 core capabilities across four pillars: Software & Web Development (Next.js, React, Spring Boot, Flutter), AI Solutions & Automation (AI agents, RAG, document intelligence, workflow automation), Enterprise Business Solutions (custom ERP, CRM, Cloud & DevOps), and Digital Marketing & Growth (technical SEO, B2B lead systems, branding, and motion).",
   },
   {
@@ -46,7 +46,7 @@ export function FaqSection() {
             Clear Answers Before We Start
           </h2>
           <p className="text-base text-[#475569]">
-            Everything you need to know about how ALBRACHAR.DEV scopes, builds,
+            Everything you need to know about how ALBRACHAR scopes, builds,
             and collaborates.
           </p>
         </Reveal>

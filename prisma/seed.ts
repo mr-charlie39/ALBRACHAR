@@ -3,7 +3,7 @@ import { PrismaClient, ProjectStatus } from "@prisma/client";
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log("Seeding ALBRACHAR.DEV database...");
+  console.log("Seeding ALBRACHAR database...");
 
   // 1. Team Members (3 Founders)
   const teamMembers = [
@@ -12,7 +12,7 @@ async function main() {
       name: "Muhammad Ali Abid",
       role: "Founder & Chief Executive Officer (CEO)",
       tagline: "Full-Stack Software Engineer · AI Systems Architect · Technical Leadership",
-      bio: "Founder & CEO of ALBRACHAR.DEV, leading software architecture, full-stack engineering, and AI systems delivery. Pursuing BS Software Engineering at the University of Gujrat (Class of 2029) with a 4.00/4.00 CGPA (91.38% aggregate, 1st Batch Position across 37 credit hours and 16 Grade-A courses), 100% Merit Scholarship recipient, and Chief Minister's Laptop Scheme awardee. Serves as Head of the Tech Club and Information Secretary of the Software Engineering Society, with industry experience across Zyphora Sattar Tech Solutions, VisionBird, CodeAlpha, Arch Technologies, and Apexcify.",
+      bio: "Founder & CEO of ALBRACHAR, leading software architecture, full-stack engineering, and AI systems delivery. Pursuing BS Software Engineering at the University of Gujrat (Class of 2029) with a 4.00/4.00 CGPA (91.38% aggregate, 1st Batch Position across 37 credit hours and 16 Grade-A courses), 100% Merit Scholarship recipient, and Chief Minister's Laptop Scheme awardee. Serves as Head of the Tech Club and Information Secretary of the Software Engineering Society, with industry experience across Zyphora Sattar Tech Solutions, VisionBird, CodeAlpha, Arch Technologies, and Apexcify.",
       avatarUrl: "/team/muhammad-ali-abid.png",
       isFounder: true,
       sortOrder: 1,
@@ -25,7 +25,7 @@ async function main() {
       education:
         "BS Software Engineering, University of Gujrat (2025–2029) · 4.00/4.00 CGPA · 1st Batch Position · 100% Merit Scholarship",
       experience: [
-        "Founder & CEO — ALBRACHAR.DEV (Gujrat, Punjab, Pakistan)",
+        "Founder & CEO — ALBRACHAR (Gujrat, Punjab, Pakistan)",
         "Head of Tech Club & Information Secretary — Software Engineering Society, UOG",
         "Software Engineering & AI Internships — Zyphora Sattar Tech Solutions, VisionBird, CodeAlpha, Arch Technologies, Apexcify",
       ],
@@ -37,7 +37,7 @@ async function main() {
       name: "Affan Tahir",
       role: "Co-Founder · AI Strategy, Agile Delivery & Operations",
       tagline: "AI Strategy · Agile Delivery · Operational Systems",
-      bio: "Co-Founder of ALBRACHAR.DEV overseeing AI strategy, agile delivery pipelines, and operational execution. Brings cross-disciplinary systems experience from Starlynx Aero and Universal Aerospace Systems to bridge complex technical requirements with reliable, milestone-driven software delivery.",
+      bio: "Co-Founder of ALBRACHAR overseeing AI strategy, agile delivery pipelines, and operational execution. Brings cross-disciplinary systems experience from Starlynx Aero and Universal Aerospace Systems to bridge complex technical requirements with reliable, milestone-driven software delivery.",
       avatarUrl: "/team/affan-tahir.jpg",
       isFounder: true,
       sortOrder: 2,
@@ -49,7 +49,7 @@ async function main() {
       ],
       education: "Software & Systems Engineering",
       experience: [
-        "Co-Founder — ALBRACHAR.DEV",
+        "Co-Founder — ALBRACHAR",
         "Operations & Systems Experience — Starlynx Aero",
         "Technical Delivery — Universal Aerospace Systems",
       ],
@@ -61,7 +61,7 @@ async function main() {
       name: "Muhammad Abdullah",
       role: "Co-Founder · Industrial ERP, B2B Growth & IT Solutions",
       tagline: "Industrial ERP · B2B Growth · Enterprise IT Solutions",
-      bio: "Co-Founder of ALBRACHAR.DEV leading industrial ERP architecture, B2B client growth, and enterprise IT transformation. Draws on hands-on industrial and manufacturing operations experience at SGS Electrical Company and Khurshid Fans to design practical software systems for real-world businesses.",
+      bio: "Co-Founder of ALBRACHAR leading industrial ERP architecture, B2B client growth, and enterprise IT transformation. Draws on hands-on industrial and manufacturing operations experience at SGS Electrical Company and Khurshid Fans to design practical software systems for real-world businesses.",
       avatarUrl: "/team/muhammad-abdullah.jpg",
       isFounder: true,
       sortOrder: 3,
@@ -73,7 +73,7 @@ async function main() {
       ],
       education: "Software Engineering & Industrial IT",
       experience: [
-        "Co-Founder — ALBRACHAR.DEV",
+        "Co-Founder — ALBRACHAR",
         "Industrial Operations & IT — SGS Electrical Company",
         "Enterprise Systems Exposure — Khurshid Fans",
       ],
@@ -130,7 +130,7 @@ async function main() {
         "Spring Boot",
       ],
       relatedProject: "ghost-ai",
-      seoTitle: "Website & Web Application Development | ALBRACHAR.DEV",
+      seoTitle: "Website & Web Application Development | ALBRACHAR",
       seoDescription:
         "Custom Next.js, React, TypeScript, and PostgreSQL web applications built for speed, security, and maintainability.",
     },
@@ -171,7 +171,7 @@ async function main() {
         "Trigger.dev",
       ],
       relatedProject: "quillum-ai",
-      seoTitle: "AI Solutions & AI Agent Development | ALBRACHAR.DEV",
+      seoTitle: "AI Solutions & AI Agent Development | ALBRACHAR",
       seoDescription:
         "Custom AI agents, RAG pipelines, and document intelligence engineered for real business workflows.",
     },
@@ -212,7 +212,7 @@ async function main() {
         "Docker",
       ],
       relatedProject: "al-haq-cloth-house-erp",
-      seoTitle: "Custom ERP & CRM Development | ALBRACHAR.DEV",
+      seoTitle: "Custom ERP & CRM Development | ALBRACHAR",
       seoDescription:
         "Tailored ERP and CRM systems for inventory, billing, operations, and customer management.",
     },
@@ -251,7 +251,7 @@ async function main() {
         "Conversion Funnels",
       ],
       relatedProject: "leadhunt-ai",
-      seoTitle: "Digital Marketing & Social Media Management | ALBRACHAR.DEV",
+      seoTitle: "Digital Marketing & Social Media Management | ALBRACHAR",
       seoDescription:
         "Strategic digital marketing and social media management aligned with measurable business growth.",
     },
@@ -285,7 +285,7 @@ async function main() {
       ],
       technologies: ["Flutter", "Dart", "PostgreSQL", "Spring Boot", "Supabase"],
       relatedProject: "campus-navigator",
-      seoTitle: "Mobile App Development (Flutter) | ALBRACHAR.DEV",
+      seoTitle: "Mobile App Development (Flutter) | ALBRACHAR",
       seoDescription:
         "Cross-platform Android and iOS mobile app development built with Flutter and scalable cloud APIs.",
     },
@@ -319,7 +319,7 @@ async function main() {
       ],
       technologies: ["Trigger.dev", "Node.js", "TypeScript", "PostgreSQL", "Zod"],
       relatedProject: "leadhunt-ai",
-      seoTitle: "Business Process Automation | ALBRACHAR.DEV",
+      seoTitle: "Business Process Automation | ALBRACHAR",
       seoDescription:
         "Automate repetitive workflows, background jobs, and cross-system integrations with durable engineering.",
     },
@@ -353,7 +353,7 @@ async function main() {
       ],
       technologies: ["Tailwind CSS", "shadcn/ui", "Design Systems", "WCAG AA"],
       relatedProject: "ghost-ai",
-      seoTitle: "UI/UX & Product Design | ALBRACHAR.DEV",
+      seoTitle: "UI/UX & Product Design | ALBRACHAR",
       seoDescription:
         "Accessible, high-contrast UI/UX design systems and product interfaces for modern web and mobile apps.",
     },
@@ -393,7 +393,7 @@ async function main() {
         "GitHub CI/CD",
       ],
       relatedProject: "ghost-ai",
-      seoTitle: "Cloud Solutions & DevOps | ALBRACHAR.DEV",
+      seoTitle: "Cloud Solutions & DevOps | ALBRACHAR",
       seoDescription:
         "Docker, CI/CD, Azure, and Vercel cloud architecture for reliable, secure software delivery.",
     },
@@ -427,7 +427,7 @@ async function main() {
       ],
       technologies: ["Next.js Metadata", "JSON-LD", "Core Web Vitals", "SSR"],
       relatedProject: "task-manager",
-      seoTitle: "Technical SEO & Performance | ALBRACHAR.DEV",
+      seoTitle: "Technical SEO & Performance | ALBRACHAR",
       seoDescription:
         "Engineering-led technical SEO, structured data, and Core Web Vitals optimization.",
     },
@@ -461,7 +461,7 @@ async function main() {
       ],
       technologies: ["CRM Workflows", "AI Enrichment", "Automation", "Next.js"],
       relatedProject: "leadhunt-ai",
-      seoTitle: "B2B Lead Generation & Sales Automation | ALBRACHAR.DEV",
+      seoTitle: "B2B Lead Generation & Sales Automation | ALBRACHAR",
       seoDescription:
         "Systematic B2B lead generation and automated CRM sales workflows.",
     },
@@ -495,7 +495,7 @@ async function main() {
       ],
       technologies: ["SVG Vector Systems", "Brand Guidelines", "Design Tokens"],
       relatedProject: "ghost-ai",
-      seoTitle: "Branding & Graphic Design | ALBRACHAR.DEV",
+      seoTitle: "Branding & Graphic Design | ALBRACHAR",
       seoDescription:
         "Modern vector brand identities, logo systems, and digital collateral.",
     },
@@ -529,7 +529,7 @@ async function main() {
       ],
       technologies: ["Motion Graphics", "UI Reels", "Product Storytelling"],
       relatedProject: "ghost-ai",
-      seoTitle: "Video Editing & Motion Graphics | ALBRACHAR.DEV",
+      seoTitle: "Video Editing & Motion Graphics | ALBRACHAR",
       seoDescription:
         "Product demo reels, UI explainers, and branded motion graphics for tech companies.",
     },
@@ -593,7 +593,7 @@ async function main() {
       demoUrl: "https://ghost-ai-design.vercel.app/",
       repositoryUrl: null,
       relatedSlugs: ["quillum-ai", "ai-document-intelligence", "leadhunt-ai"],
-      seoTitle: "Ghost AI Case Study | ALBRACHAR.DEV",
+      seoTitle: "Ghost AI Case Study | ALBRACHAR",
       seoDescription:
         "Live collaborative AI workflow canvas built with Next.js, React Flow, Liveblocks, Prisma, Trigger.dev, and Google Gemini.",
     },
@@ -627,7 +627,7 @@ async function main() {
       demoUrl: "https://mr-charlie39.github.io/Task-Manager",
       repositoryUrl: "https://github.com/mr-charlie39/Task-Manager",
       relatedSlugs: ["ghost-ai", "campus-navigator", "leadhunt-ai"],
-      seoTitle: "Task Manager | ALBRACHAR.DEV",
+      seoTitle: "Task Manager | ALBRACHAR",
       seoDescription:
         "Live browser-based task management application focused on speed and clarity.",
     },
@@ -668,7 +668,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["ghost-ai", "ai-document-intelligence", "quillum-ai"],
-      seoTitle: "LeadHunt AI Concept | ALBRACHAR.DEV",
+      seoTitle: "LeadHunt AI Concept | ALBRACHAR",
       seoDescription:
         "Concept architecture for AI-assisted B2B lead discovery, enrichment, and sales workflow automation.",
     },
@@ -708,7 +708,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["campus-navigator", "al-haq-cloth-house-erp", "ghost-ai"],
-      seoTitle: "ReliefLink Concept | ALBRACHAR.DEV",
+      seoTitle: "ReliefLink Concept | ALBRACHAR",
       seoDescription:
         "Civic-tech relief coordination concept for verified need triage, inventory tracking, and volunteer dispatch.",
     },
@@ -749,7 +749,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["ghost-ai", "ai-document-intelligence", "leadhunt-ai"],
-      seoTitle: "Quillum AI Concept | ALBRACHAR.DEV",
+      seoTitle: "Quillum AI Concept | ALBRACHAR",
       seoDescription:
         "Concept for a citation-backed RAG knowledge assistant built on PostgreSQL pgvector and Google Gemini.",
     },
@@ -789,7 +789,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["pharmacy-management-system", "relieflink", "ghost-ai"],
-      seoTitle: "Al-Haq Cloth House ERP Concept | ALBRACHAR.DEV",
+      seoTitle: "Al-Haq Cloth House ERP Concept | ALBRACHAR",
       seoDescription:
         "Custom textile retail and wholesale ERP concept for inventory, supplier ledgers, and invoicing.",
     },
@@ -829,7 +829,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["al-haq-cloth-house-erp", "ai-document-intelligence"],
-      seoTitle: "Pharmacy Management System Concept | ALBRACHAR.DEV",
+      seoTitle: "Pharmacy Management System Concept | ALBRACHAR",
       seoDescription:
         "Enterprise pharmacy software concept for batch inventory, expiry alerts, and billing.",
     },
@@ -869,7 +869,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["quillum-ai", "ghost-ai", "leadhunt-ai"],
-      seoTitle: "AI Document Intelligence Concept | ALBRACHAR.DEV",
+      seoTitle: "AI Document Intelligence Concept | ALBRACHAR",
       seoDescription:
         "Concept for multimodal PDF and invoice data extraction with schema validation.",
     },
@@ -903,7 +903,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["relieflink", "task-manager"],
-      seoTitle: "Campus Navigator Prototype | ALBRACHAR.DEV",
+      seoTitle: "Campus Navigator Prototype | ALBRACHAR",
       seoDescription:
         "Flutter mobile prototype for university campus wayfinding and building directories.",
     },
@@ -936,7 +936,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["quillum-ai", "aeroreach"],
-      seoTitle: "SlopMonster (Experimental) | ALBRACHAR.DEV",
+      seoTitle: "SlopMonster (Experimental) | ALBRACHAR",
       seoDescription:
         "Experimental R&D exploration on editorial clarity and AI writing quality checks.",
     },
@@ -969,7 +969,7 @@ async function main() {
       demoUrl: null,
       repositoryUrl: null,
       relatedSlugs: ["slopmonster", "ghost-ai"],
-      seoTitle: "AeroReach (Experimental) | ALBRACHAR.DEV",
+      seoTitle: "AeroReach (Experimental) | ALBRACHAR",
       seoDescription:
         "Experimental R&D interface study for high-contrast operational telemetry.",
     },
@@ -1041,7 +1041,7 @@ async function main() {
       tags: ["Artificial Intelligence", "Automation", "Enterprise"],
       relatedSlugs: ["understanding-rag", "business-process-automation"],
       seoTitle:
-        "How AI Systems Are Transforming Modern Business Operations | ALBRACHAR.DEV",
+        "How AI Systems Are Transforming Modern Business Operations | ALBRACHAR",
       seoDescription:
         "A practical engineering perspective on how AI agents, RAG, and automation improve modern business operations.",
       published: true,
@@ -1065,7 +1065,7 @@ Choosing a foundation model is only one piece of the puzzle. Production reliabil
 - **Human-in-the-Loop Gates:** Keeping critical financial, legal, or customer-facing actions reviewable before execution.
 - **Observability & Fallbacks:** Logging latency, token usage, and handling provider timeouts gracefully.
 
-At ALBRACHAR.DEV, we apply these principles across platforms like [Ghost AI](/work/ghost-ai) and our RAG research concepts—treating AI as a reliable systems component rather than magic.`,
+At ALBRACHAR, we apply these principles across platforms like [Ghost AI](/work/ghost-ai) and our RAG research concepts—treating AI as a reliable systems component rather than magic.`,
     },
     {
       slug: "custom-software-vs-off-the-shelf",
@@ -1079,7 +1079,7 @@ At ALBRACHAR.DEV, we apply these principles across platforms like [Ghost AI](/wo
       tags: ["Software Engineering", "ERP", "Architecture"],
       relatedSlugs: ["from-idea-to-mvp", "business-process-automation"],
       seoTitle:
-        "Custom Software vs. Off-the-Shelf SaaS | ALBRACHAR.DEV",
+        "Custom Software vs. Off-the-Shelf SaaS | ALBRACHAR",
       seoDescription:
         "How growing businesses decide between off-the-shelf SaaS subscriptions and custom-engineered software.",
       published: true,
@@ -1115,7 +1115,7 @@ Often, the smartest architecture keeps commodity tools (auth, payments, email) w
       tags: ["Digital Growth", "SEO", "Web Performance"],
       relatedSlugs: ["custom-software-vs-off-the-shelf", "from-idea-to-mvp"],
       seoTitle:
-        "Why High-Performance Digital Presence Matters for B2B Growth | ALBRACHAR.DEV",
+        "Why High-Performance Digital Presence Matters for B2B Growth | ALBRACHAR",
       seoDescription:
         "How fast, accessible, and technically sound websites build trust and drive B2B inquiries.",
       published: true,
@@ -1148,7 +1148,7 @@ A strong digital presence connects your services, real engineering work, and cle
         "business-process-automation",
       ],
       seoTitle:
-        "Understanding Retrieval-Augmented Generation (RAG) | ALBRACHAR.DEV",
+        "Understanding Retrieval-Augmented Generation (RAG) | ALBRACHAR",
       seoDescription:
         "How RAG pipelines combine vector search and LLMs to deliver citation-backed answers from private data.",
       published: true,
@@ -1183,7 +1183,7 @@ In concepts like [Quillum AI](/work/quillum-ai), retrieval quality depends heavi
       tags: ["MVP", "Product Engineering", "Next.js"],
       relatedSlugs: ["custom-software-vs-off-the-shelf", "understanding-rag"],
       seoTitle:
-        "From Idea to MVP: Scoping Software Without Over-Engineering | ALBRACHAR.DEV",
+        "From Idea to MVP: Scoping Software Without Over-Engineering | ALBRACHAR",
       seoDescription:
         "A practical guide to scoping and engineering an MVP with clean data models and fast iteration.",
       published: true,
@@ -1201,7 +1201,7 @@ A production-credible MVP focuses on three things:
 
 ## Ship, Observe, Evolve
 
-At ALBRACHAR.DEV, our 6-step delivery process—Discover, Plan, Design, Build, Launch, Evolve—is built to get real software into users' hands cleanly, then iterate based on genuine usage.`,
+At ALBRACHAR, our 6-step delivery process—Discover, Plan, Design, Build, Launch, Evolve—is built to get real software into users' hands cleanly, then iterate based on genuine usage.`,
     },
     {
       slug: "business-process-automation",
@@ -1218,7 +1218,7 @@ At ALBRACHAR.DEV, our 6-step delivery process—Discover, Plan, Design, Build, L
         "custom-software-vs-off-the-shelf",
       ],
       seoTitle:
-        "Business Process Automation: Fixing Manual Workflows | ALBRACHAR.DEV",
+        "Business Process Automation: Fixing Manual Workflows | ALBRACHAR",
       seoDescription:
         "How to spot brittle manual processes and automate them with durable background jobs and APIs.",
       published: true,

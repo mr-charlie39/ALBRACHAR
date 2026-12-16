@@ -40,13 +40,13 @@ export function WhyAlbracharSection() {
       <div className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <Reveal className="space-y-4 lg:col-span-5">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#2563EB]">
-            WHY ALBRACHAR.DEV
+            WHY ALBRACHAR
           </span>
           <h2 className="font-heading text-3xl font-bold text-[#101827] sm:text-4xl">
             Built for Clarity, Durability, and Measurable Utility.
           </h2>
           <p className="text-base leading-relaxed text-[#475569]">
-            Headquartered in Gujrat, Punjab, Pakistan, ALBRACHAR.DEV bridges
+            Headquartered in Gujrat, Punjab, Pakistan, ALBRACHAR bridges
             traditional business operations and modern software engineering. We
             don&apos;t ship bloated templates or inflated claims—we build
             structured systems you can rely on.

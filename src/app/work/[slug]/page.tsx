@@ -29,7 +29,7 @@ export async function generateMetadata({
     .catch(() => null);
 
   if (!project) {
-    return { title: "Project Not Found | ALBRACHAR.DEV" };
+    return { title: "Project Not Found | ALBRACHAR" };
   }
 
   return {

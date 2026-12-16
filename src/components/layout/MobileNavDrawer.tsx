@@ -62,7 +62,7 @@ export function MobileNavDrawer({
         <div className="flex h-[68px] items-center justify-between border-b border-[var(--color-border)] px-5">
           <Image
             src="/brand/albrachar-logo-horizontal-light.svg"
-            alt="ALBRACHAR.DEV"
+            alt="ALBRACHAR"
             width={150}
             height={32}
             className="h-7 w-auto"

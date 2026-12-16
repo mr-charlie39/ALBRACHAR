@@ -137,11 +137,11 @@ export function SiteHeader({ services }: { services: NavServiceItem[] }) {
           <Link
             href="/"
             className="flex items-center gap-2 focus-visible:rounded-md"
-            aria-label="ALBRACHAR.DEV Home"
+            aria-label="ALBRACHAR Home"
           >
             <Image
               src="/brand/albrachar-logo-horizontal-light.svg"
-              alt="ALBRACHAR.DEV"
+              alt="ALBRACHAR"
               width={180}
               height={36}
               priority
@@ -444,7 +444,7 @@ export function SiteHeader({ services }: { services: NavServiceItem[] }) {
                 {activeMegaTab === "company" && (
                   <div className="space-y-4">
                     <div className="font-mono text-xs font-semibold uppercase tracking-wider text-[#2563EB]">
-                      About ALBRACHAR.DEV
+                      About ALBRACHAR
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <Link

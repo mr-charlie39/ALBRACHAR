@@ -134,7 +134,7 @@ export async function generateMetadata({
     .findUnique({ where: { slug } })
     .catch(() => null);
 
-  if (!post) return { title: "Article Not Found | ALBRACHAR.DEV" };
+  if (!post) return { title: "Article Not Found | ALBRACHAR" };
 
   return {
     title: post.seoTitle,
@@ -272,7 +272,7 @@ export default async function InsightArticlePage({
                 Planning a similar system for your organization?
               </h2>
               <p className="mt-2 text-sm text-[var(--color-muted)]">
-                Speak with the ALBRACHAR.DEV engineering team about architecture,
+                Speak with the ALBRACHAR engineering team about architecture,
                 AI integration, or custom software delivery.
               </p>
               <Link

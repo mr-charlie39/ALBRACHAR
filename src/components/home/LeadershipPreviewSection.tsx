@@ -39,7 +39,7 @@ export function LeadershipPreviewSection({
             </h2>
             <p className="text-base text-[#475569]">
               Every architecture review, AI pipeline, and enterprise delivery is
-              guided hands-on by ALBRACHAR.DEV&apos;s founding leadership.
+              guided hands-on by ALBRACHAR&apos;s founding leadership.
             </p>
           </div>
           <Link

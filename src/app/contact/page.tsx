@@ -5,9 +5,9 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { ContactForm } from "@/components/contact/ContactForm";
 
 export const metadata: Metadata = {
-  title: "Contact & Consultation | ALBRACHAR.DEV",
+  title: "Contact & Consultation | ALBRACHAR",
   description:
-    "Start a conversation with ALBRACHAR.DEV about custom software, AI systems, enterprise ERP, or digital growth.",
+    "Start a conversation with ALBRACHAR about custom software, AI systems, enterprise ERP, or digital growth.",
 };
 
 export default function ContactPage() {

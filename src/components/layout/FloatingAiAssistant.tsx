@@ -34,7 +34,7 @@ function getReply(input: string): ChatMessage {
   }
   return {
     role: "assistant",
-    text: "ALBRACHAR.DEV specializes in 12 core capabilities across Software & Web Development, AI Agents & RAG, Custom ERP/CRM, and Digital Growth.",
+    text: "ALBRACHAR specializes in 12 core capabilities across Software & Web Development, AI Agents & RAG, Custom ERP/CRM, and Digital Growth.",
     link: { label: "Explore All 12 Services →", href: "/services" },
   };
 }
@@ -45,7 +45,7 @@ export function FloatingAiAssistant() {
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
-      text: "Hi! I'm the ALBRACHAR.DEV Assistant. Ask about our services, Ghost AI, or how to start a project.",
+      text: "Hi! I'm the ALBRACHAR Assistant. Ask about our services, Ghost AI, or how to start a project.",
     },
   ]);
 

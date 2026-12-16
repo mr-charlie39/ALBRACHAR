@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SectionShell } from "@/components/ui/section-shell";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | ALBRACHAR.DEV",
-  description: "Terms of Service for ALBRACHAR.DEV.",
+  title: "Terms of Service | ALBRACHAR",
+  description: "Terms of Service for ALBRACHAR.",
 };
 
 export default function TermsPage() {
@@ -21,15 +21,15 @@ export default function TermsPage() {
         </p>
         <div className="space-y-4 text-base leading-relaxed text-[var(--color-muted)]">
           <p>
-            By accessing ALBRACHAR.DEV, you agree to use this website for lawful
+            By accessing ALBRACHAR, you agree to use this website for lawful
             informational and consultation purposes. All brand assets, copy, and
-            technical descriptions belong to ALBRACHAR.DEV unless otherwise
+            technical descriptions belong to ALBRACHAR unless otherwise
             stated.
           </p>
           <p>
             Project engagements, deliverables, timelines, and intellectual
             property ownership are governed by separate written statements of
-            work executed between ALBRACHAR.DEV and each client.
+            work executed between ALBRACHAR and each client.
           </p>
           <p>
             For questions regarding these terms, contact{" "}

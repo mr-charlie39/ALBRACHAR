@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import { SectionShell } from "@/components/ui/section-shell";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | ALBRACHAR.DEV",
-  description: "Privacy Policy for ALBRACHAR.DEV website and consultation inquiries.",
+  title: "Privacy Policy | ALBRACHAR",
+  description: "Privacy Policy for ALBRACHAR website and consultation inquiries.",
 };
 
 export default function PrivacyPage() {
@@ -21,7 +21,7 @@ export default function PrivacyPage() {
         </p>
         <div className="space-y-4 text-base leading-relaxed text-[var(--color-muted)]">
           <p>
-            ALBRACHAR.DEV respects your privacy. When you submit a project
+            ALBRACHAR respects your privacy. When you submit a project
             inquiry through our contact form, we collect your name, work email
             address, organization name, service interest, and project details
             solely to evaluate and respond to your consultation request.
@@ -29,7 +29,7 @@ export default function PrivacyPage() {
           <p>
             We do not sell, rent, or trade your contact information with third
             parties. Inquiry records are stored securely in our PostgreSQL
-            database and accessed only by authorized ALBRACHAR.DEV team members.
+            database and accessed only by authorized ALBRACHAR team members.
           </p>
           <p>
             To request deletion or correction of your submitted information,

@@ -4,7 +4,7 @@ export function OrganizationSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: "ALBRACHAR.DEV",
+    name: "ALBRACHAR",
     url: siteUrl,
     logo: `${siteUrl}/brand/albrachar-app-icon-512.png`,
     description:

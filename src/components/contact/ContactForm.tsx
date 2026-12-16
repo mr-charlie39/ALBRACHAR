@@ -97,7 +97,7 @@ export function ContactForm() {
           Inquiry Received
         </h2>
         <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-[var(--color-muted)]">
-          Thank you for reaching out to ALBRACHAR.DEV. Our founding team will
+          Thank you for reaching out to ALBRACHAR. Our founding team will
           review your project details and respond via email.
         </p>
         <button
@@ -286,7 +286,7 @@ export function ContactForm() {
             {...register("consentAccepted")}
           />
           <span>
-            I agree to ALBRACHAR.DEV storing my inquiry details to respond to
+            I agree to ALBRACHAR storing my inquiry details to respond to
             this request, in accordance with the{" "}
             <Link
               href="/privacy"

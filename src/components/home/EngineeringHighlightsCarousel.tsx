@@ -46,7 +46,7 @@ export function EngineeringHighlightsCarousel({
             <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border-2 border-[#0A194E] shadow-[5px_5px_0px_#0A24B5]">
               <Image
                 src="/images/engineering-collaboration.jpg"
-                alt="ALBRACHAR.DEV engineering collaboration"
+                alt="ALBRACHAR engineering collaboration"
                 fill
                 sizes="(max-width: 1024px) 100vw, 440px"
                 className="object-cover"

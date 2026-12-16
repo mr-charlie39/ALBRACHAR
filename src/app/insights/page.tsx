@@ -7,7 +7,7 @@ import { editorialRoadmap } from "@/data/editorial-roadmap";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Insights & Engineering Perspectives | ALBRACHAR.DEV",
+  title: "Insights & Engineering Perspectives | ALBRACHAR",
   description:
     "Articles and technical perspectives on AI systems, custom software engineering, RAG architectures, and B2B digital growth.",
 };

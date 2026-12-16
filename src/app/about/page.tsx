@@ -9,9 +9,9 @@ import { FounderProfileCard } from "@/components/about/FounderProfileCard";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "About ALBRACHAR.DEV | Leadership, Mission & Engineering",
+  title: "About ALBRACHAR | Leadership, Mission & Engineering",
   description:
-    "Meet the founders of ALBRACHAR.DEV—Muhammad Ali Abid, Affan Tahir, and Muhammad Abdullah—headquartered in Gujrat, Punjab, Pakistan.",
+    "Meet the founders of ALBRACHAR—Muhammad Ali Abid, Affan Tahir, and Muhammad Abdullah—headquartered in Gujrat, Punjab, Pakistan.",
 };
 
 const operatingPrinciples = [
@@ -75,7 +75,7 @@ export default async function AboutPage() {
               Bridging Traditional Operations and Modern Software Engineering.
             </h1>
             <p className="text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
-              ALBRACHAR.DEV is a software engineering, AI systems, and digital
+              ALBRACHAR is a software engineering, AI systems, and digital
               solutions company founded to help ambitious organizations replace
               fragmented workflows with reliable, custom-engineered software.
             </p>
@@ -99,7 +99,7 @@ export default async function AboutPage() {
               Founded by <strong className="text-[var(--color-text)]">Muhammad Ali Abid</strong>,{" "}
               <strong className="text-[var(--color-text)]">Affan Tahir</strong>, and{" "}
               <strong className="text-[var(--color-text)]">Muhammad Abdullah</strong> in
-              Gujrat, Punjab, Pakistan, ALBRACHAR.DEV grew out of a shared
+              Gujrat, Punjab, Pakistan, ALBRACHAR grew out of a shared
               observation: many businesses are forced to choose between brittle
               spreadsheets or rigid off-the-shelf software that never quite fits
               how they actually work.
@@ -263,7 +263,7 @@ export default async function AboutPage() {
         <div className="flex flex-col items-start justify-between gap-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-8 sm:p-12 lg:flex-row lg:items-center">
           <div className="space-y-2">
             <h2 className="font-heading text-2xl font-bold text-[var(--color-text)] sm:text-3xl">
-              Ready to build with ALBRACHAR.DEV?
+              Ready to build with ALBRACHAR?
             </h2>
             <p className="text-sm text-[var(--color-muted)] sm:text-base">
               Share your project goals and let&apos;s plan a practical path forward.

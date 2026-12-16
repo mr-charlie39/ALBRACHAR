@@ -33,11 +33,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://albrachar.dev";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "ALBRACHAR.DEV | Software Engineering, AI & Digital Solutions",
-    template: "%s | ALBRACHAR.DEV",
+    default: "ALBRACHAR | Software Engineering, AI & Digital Solutions",
+    template: "%s | ALBRACHAR",
   },
   description:
-    "ALBRACHAR.DEV designs and builds custom software, AI-powered systems, enterprise ERP/CRM platforms, and digital growth solutions.",
+    "ALBRACHAR designs and builds custom software, AI-powered systems, enterprise ERP/CRM platforms, and digital growth solutions.",
   icons: {
     icon: "/brand/albrachar-favicon-32.png",
     apple: "/brand/albrachar-app-icon-512.png",
@@ -46,8 +46,8 @@ export const metadata: Metadata = {
     type: "website",
     locale: "en_US",
     url: siteUrl,
-    siteName: "ALBRACHAR.DEV",
-    title: "ALBRACHAR.DEV | Software Engineering, AI & Digital Solutions",
+    siteName: "ALBRACHAR",
+    title: "ALBRACHAR | Software Engineering, AI & Digital Solutions",
     description:
       "Building technology. Empowering businesses. Creating the future.",
     images: [
@@ -55,13 +55,13 @@ export const metadata: Metadata = {
         url: "/brand/albrachar-brand-sheet-4k.png",
         width: 3840,
         height: 2160,
-        alt: "ALBRACHAR.DEV Brand Identity",
+        alt: "ALBRACHAR Brand Identity",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "ALBRACHAR.DEV | Software Engineering, AI & Digital Solutions",
+    title: "ALBRACHAR | Software Engineering, AI & Digital Solutions",
     description:
       "Building technology. Empowering businesses. Creating the future.",
     images: ["/brand/albrachar-brand-sheet-4k.png"],
