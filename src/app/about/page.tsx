@@ -187,63 +187,6 @@ export default async function AboutPage() {
             </p>
           </div>
         </Reveal>
-
-        {/* 5. CEO Engineering & Academic Spotlight */}
-        <Reveal delay={0.15} className="mt-10">
-          <div className="rounded-2xl border-2 border-[#0A194E] bg-[#0B4646] p-6 text-white shadow-[6px_6px_0px_#0A194E] sm:p-8">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
-              <div className="max-w-xl space-y-2">
-                <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#F5B700]">
-                  FOUNDER ACADEMIC &amp; INDUSTRY SPOTLIGHT
-                </span>
-                <h3 className="font-heading text-xl font-bold sm:text-2xl">
-                  Muhammad Ali Abid — Verified Academic &amp; Technical Record
-                </h3>
-                <p className="text-sm text-[#E2E8F0]">
-                  University of Gujrat (BSSE 2029), Head of Tech Club,
-                  Information Secretary of the SE Society, 100% Merit
-                  Scholarship &amp; CM Laptop Scheme awardee, with industry
-                  exposure across Zyphora Sattar Tech Solutions, VisionBird,
-                  CodeAlpha, Arch Technologies, and Apexcify.
-                </p>
-              </div>
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-white/15 bg-[#0A194E] p-3.5 text-center">
-                  <div className="font-heading text-lg font-bold text-[#00D4C8]">
-                    4.00 / 4.00
-                  </div>
-                  <div className="font-mono text-[10px] uppercase text-[#CBD5E1]">
-                    CGPA
-                  </div>
-                </div>
-                <div className="rounded-xl border border-white/15 bg-[#0A194E] p-3.5 text-center">
-                  <div className="font-heading text-lg font-bold text-white">
-                    91.38%
-                  </div>
-                  <div className="font-mono text-[10px] uppercase text-[#CBD5E1]">
-                    Aggregate
-                  </div>
-                </div>
-                <div className="rounded-xl border border-white/15 bg-[#0A194E] p-3.5 text-center">
-                  <div className="font-heading text-lg font-bold text-[#F5B700]">
-                    1st
-                  </div>
-                  <div className="font-mono text-[10px] uppercase text-[#CBD5E1]">
-                    Batch Position
-                  </div>
-                </div>
-                <div className="rounded-xl border border-white/15 bg-[#0A194E] p-3.5 text-center">
-                  <div className="font-heading text-lg font-bold text-[#00D4C8]">
-                    16 / 16
-                  </div>
-                  <div className="font-mono text-[10px] uppercase text-[#CBD5E1]">
-                    Grade-A Courses
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </Reveal>
       </SectionShell>
 
       {/* 6. Horizontal Tech & Engineering Reviews Strip */}

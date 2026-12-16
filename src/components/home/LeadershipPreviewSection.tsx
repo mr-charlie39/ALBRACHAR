@@ -2,9 +2,6 @@ import Link from "next/link";
 import Image from "next/image";
 import {
   ArrowRight,
-  Award,
-  GraduationCap,
-  Trophy,
   Star,
   Cpu,
   Zap,
@@ -106,49 +103,6 @@ export function LeadershipPreviewSection({
               <p className="text-sm leading-relaxed text-[#475569]">
                 {ceo.bio}
               </p>
-
-              {/* 4 Crisp White Academic & Merit Stat Cards */}
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <div className="rounded-xl border border-[#0A194E]/15 bg-[#F8FAFC] p-3 text-center shadow-xs">
-                  <GraduationCap className="mx-auto mb-1.5 h-5 w-5 text-[#0A24B5]" />
-                  <div className="font-heading text-sm font-bold text-[#0A194E]">
-                    4.00 / 4.00
-                  </div>
-                  <div className="text-[10px] font-medium text-[#475569]">
-                    CGPA (UOG)
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[#0A194E]/15 bg-[#F8FAFC] p-3 text-center shadow-xs">
-                  <Trophy className="mx-auto mb-1.5 h-5 w-5 text-[#0A24B5]" />
-                  <div className="font-heading text-sm font-bold text-[#0A194E]">
-                    91.38%
-                  </div>
-                  <div className="text-[10px] font-medium text-[#475569]">
-                    Aggregate
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[#0A194E]/15 bg-[#F8FAFC] p-3 text-center shadow-xs">
-                  <Award className="mx-auto mb-1.5 h-5 w-5 text-[#0A24B5]" />
-                  <div className="font-heading text-sm font-bold text-[#0A194E]">
-                    1st
-                  </div>
-                  <div className="text-[10px] font-medium text-[#475569]">
-                    Batch Position
-                  </div>
-                </div>
-
-                <div className="rounded-xl border border-[#0A194E]/15 bg-[#F8FAFC] p-3 text-center shadow-xs">
-                  <Star className="mx-auto mb-1.5 h-5 w-5 text-[#0A24B5]" />
-                  <div className="font-heading text-sm font-bold text-[#0A194E]">
-                    100%
-                  </div>
-                  <div className="text-[10px] font-medium text-[#475569]">
-                    Merit Scholar
-                  </div>
-                </div>
-              </div>
 
               <div className="pt-1">
                 <Link
