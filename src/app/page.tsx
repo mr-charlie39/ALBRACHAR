@@ -1,4 +1,10 @@
-import { prisma } from "@/lib/prisma";
+import {
+  getAllServices,
+  getFeaturedProjects,
+  getAllTeamMembers,
+  getAllHighlights,
+  getAllBlogPosts,
+} from "@/lib/catalog";
 import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
@@ -18,25 +24,11 @@ export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const [services, projects, teamMembers, highlights, posts] = await Promise.all([
-    prisma.service.findMany({ orderBy: { sortOrder: "asc" } }).catch(() => []),
-    prisma.project
-      .findMany({
-        where: { featured: true },
-        orderBy: { sortOrder: "asc" },
-        take: 4,
-      })
-      .catch(() => []),
-    prisma.teamMember.findMany({ orderBy: { sortOrder: "asc" } }).catch(() => []),
-    prisma.engineeringHighlight
-      .findMany({ orderBy: { sortOrder: "asc" } })
-      .catch(() => []),
-    prisma.blogPost
-      .findMany({
-        where: { published: true },
-        orderBy: { publishedAt: "desc" },
-        take: 3,
-      })
-      .catch(() => []),
+    getAllServices(),
+    getFeaturedProjects(),
+    getAllTeamMembers(),
+    getAllHighlights(),
+    getAllBlogPosts(),
   ]);
 
   return (
@@ -52,7 +44,7 @@ export default async function HomePage() {
       <IndustriesSection />
       <TechEcosystemSection />
       <EngineeringHighlightsCarousel highlights={highlights} />
-      <InsightsPreviewSection posts={posts} />
+      <InsightsPreviewSection posts={posts.slice(0, 3)} />
       <FaqSection />
       <FinalCtaSection />
     </>

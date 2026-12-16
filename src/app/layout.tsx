@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { prisma } from "@/lib/prisma";
+import { getAllServices } from "@/lib/catalog";
 import { LenisProvider } from "@/components/providers/LenisProvider";
 import { SiteHeader, type NavServiceItem } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -73,27 +73,22 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  let navServices: NavServiceItem[] = [];
-  try {
-    navServices = await prisma.service.findMany({
-      select: {
-        slug: true,
-        title: true,
-        categoryGroup: true,
-        featured: true,
-      },
-      orderBy: { sortOrder: "asc" },
-    });
-  } catch {
-    navServices = [];
-  }
+  const services = await getAllServices();
+  const navServices: NavServiceItem[] = services.map((s) => ({
+    slug: s.slug,
+    title: s.title,
+    categoryGroup: s.categoryGroup,
+    featured: s.featured,
+    shortOutcome: s.shortOutcome,
+    technologies: s.technologies,
+  }));
 
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white text-[#101827]">
+      <body className="min-h-full flex flex-col bg-white text-[#0A194E]">
         <LenisProvider>
           <SiteHeader services={navServices} />
           <main className="flex-1">{children}</main>

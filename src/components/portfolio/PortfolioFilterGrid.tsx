@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { motion } from "motion/react";
-import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { ProjectStatus } from "@prisma/client";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 export interface PortfolioProjectItem {
@@ -16,6 +17,7 @@ export interface PortfolioProjectItem {
   status: ProjectStatus;
   shortDescription: string;
   technologies: string[];
+  coverImage: string;
   demoUrl: string | null;
 }
 
@@ -33,8 +35,8 @@ const categories = [
 const statusBadgeStyles: Record<ProjectStatus, string> = {
   LIVE: "border-[#059669] bg-[#ECFDF5] text-[#059669]",
   COMPLETED: "border-[#059669] bg-[#ECFDF5] text-[#059669]",
-  IN_DEVELOPMENT: "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]",
-  PROTOTYPE: "border-[#2563EB] bg-[#EFF6FF] text-[#2563EB]",
+  IN_DEVELOPMENT: "border-[#0A24B5] bg-[#EBF6FF] text-[#0A24B5]",
+  PROTOTYPE: "border-[#0A24B5] bg-[#EBF6FF] text-[#0A24B5]",
   CONCEPT: "border-[#D97706] bg-[#FFFBEB] text-[#B45309]",
   EXPERIMENTAL: "border-[#D97706] bg-[#FFFBEB] text-[#B45309]",
 };
@@ -54,7 +56,6 @@ export function PortfolioFilterGrid({
 
   return (
     <div className="space-y-10">
-      {/* Filter Pills */}
       <div
         role="tablist"
         aria-label="Filter projects by category"
@@ -70,17 +71,17 @@ export function PortfolioFilterGrid({
               aria-selected={active}
               onClick={() => setSelectedCategory(cat)}
               className={cn(
-                "relative rounded-lg border px-3.5 py-2 font-mono text-xs transition-colors cursor-pointer",
+                "relative rounded-full border-2 px-4 py-2 font-mono text-xs font-bold transition-colors cursor-pointer",
                 active
-                  ? "border-[var(--color-primary-bright)] text-white"
-                  : "border-[var(--color-border)] bg-[var(--color-bg-soft)] text-[var(--color-muted)] hover:border-[var(--color-border-strong)] hover:text-[var(--color-text)]"
+                  ? "border-[#0A194E] text-white"
+                  : "border-[#0A194E]/20 bg-white text-[#475569] hover:border-[#0A194E] hover:text-[#0A194E]"
               )}
             >
               {active && (
                 <motion.span
                   layoutId={prefersReduced ? undefined : "portfolio-filter-pill"}
                   transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
-                  className="absolute inset-0 -z-10 rounded-lg bg-[var(--color-primary)]"
+                  className="absolute inset-0 -z-10 rounded-full bg-[#0A24B5]"
                 />
               )}
               {cat}
@@ -89,42 +90,47 @@ export function PortfolioFilterGrid({
         })}
       </div>
 
-      {/* Grid */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {filtered.map((project) => (
           <article
             key={project.slug}
-            className="group flex h-full flex-col justify-between rounded-2xl border-2 border-[#101827] bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:shadow-[5px_5px_0px_#2563EB]"
+            className="group flex h-full flex-col justify-between rounded-2xl border-2 border-[#0A194E] bg-white p-5 transition-all duration-200 hover:-translate-y-1 hover:shadow-[5px_5px_0px_#0A24B5]"
           >
             <div className="space-y-4">
-              {/* Branded Midnight Navy Technical Blueprint Cover */}
-              <div className="flex h-36 flex-col justify-between rounded-xl border border-[var(--color-border)] bg-[var(--color-bg)] bg-tech-grid p-4">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted)]">
-                    {project.category}
-                  </span>
-                  <span
-                    className={`rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider ${
-                      statusBadgeStyles[project.status]
-                    }`}
-                  >
-                    {project.status.replace("_", " ")}
-                  </span>
-                </div>
-                <div className="font-heading text-xl font-bold text-[var(--color-text)]">
-                  {project.title}
-                </div>
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border-2 border-[#0A194E] bg-[#EBF6FF]">
+                <Image
+                  src={project.coverImage}
+                  alt={project.title}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 380px"
+                  className="object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span
+                  className={`absolute top-3 right-3 rounded-full border px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider ${
+                    statusBadgeStyles[project.status]
+                  }`}
+                >
+                  {project.status.replace("_", " ")}
+                </span>
               </div>
 
-              <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-                {project.shortDescription}
-              </p>
+              <div className="space-y-2">
+                <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A24B5]">
+                  {project.category}
+                </span>
+                <h2 className="font-heading text-xl font-bold text-[#0A194E] group-hover:text-[#0A24B5]">
+                  {project.title}
+                </h2>
+                <p className="line-clamp-3 text-sm leading-relaxed text-[#475569]">
+                  {project.shortDescription}
+                </p>
+              </div>
 
               <div className="flex flex-wrap gap-1.5">
                 {project.technologies.slice(0, 4).map((tech) => (
                   <span
                     key={tech}
-                    className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2 py-0.5 font-mono text-[11px] text-[var(--color-muted)]"
+                    className="rounded-md border border-[var(--color-border-strong)] bg-[#F8FAFC] px-2 py-0.5 font-mono text-[11px] font-medium text-[#0A194E]"
                   >
                     {tech}
                   </span>
@@ -135,9 +141,9 @@ export function PortfolioFilterGrid({
             <div className="mt-6 flex items-center justify-between border-t border-[var(--color-border)] pt-4">
               <Link
                 href={`/work/${project.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--color-primary-bright)] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0A24B5] hover:underline"
               >
-                <span>Explore Project</span>
+                <span>View Case Study</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
               </Link>
 

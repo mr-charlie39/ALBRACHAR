@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { prisma } from "@/lib/prisma";
+import { getBlogPostBySlug, getAllBlogPosts } from "@/lib/catalog";
 import { SectionShell } from "@/components/ui/section-shell";
 import {
   TableOfContents,
@@ -83,7 +84,6 @@ function parseMarkdownSections(content: string): {
 }
 
 function renderInlineMarkdown(text: string): React.ReactNode[] {
-  // Supports [label](/path), **bold**, `code`, *italic*
   const tokens = text.split(
     /(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|`[^`]+`|\*[^*]+\*)/g
   );
@@ -94,7 +94,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
         <Link
           key={idx}
           href={linkMatch[2]}
-          className="font-medium text-[var(--color-primary-bright)] underline decoration-[var(--color-primary-bright)]/40 underline-offset-4 hover:decoration-[var(--color-primary-bright)]"
+          className="font-semibold text-[#0A24B5] underline decoration-[#0A24B5]/40 underline-offset-4 hover:decoration-[#0A24B5]"
         >
           {linkMatch[1]}
         </Link>
@@ -102,7 +102,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
     }
     if (token.startsWith("**") && token.endsWith("**")) {
       return (
-        <strong key={idx} className="font-semibold text-[var(--color-text)]">
+        <strong key={idx} className="font-semibold text-[#0A194E]">
           {token.slice(2, -2)}
         </strong>
       );
@@ -111,7 +111,7 @@ function renderInlineMarkdown(text: string): React.ReactNode[] {
       return (
         <code
           key={idx}
-          className="rounded border border-[var(--color-border)] bg-[var(--color-surface)] px-1.5 py-0.5 font-mono text-[0.88em] text-[var(--color-primary-bright)]"
+          className="rounded border border-[var(--color-border-strong)] bg-[#EBF6FF] px-1.5 py-0.5 font-mono text-[0.88em] text-[#0A24B5]"
         >
           {token.slice(1, -1)}
         </code>
@@ -130,9 +130,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await prisma.blogPost
-    .findUnique({ where: { slug } })
-    .catch(() => null);
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) return { title: "Article Not Found | ALBRACHAR" };
 
@@ -148,66 +146,74 @@ export default async function InsightArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const post = await prisma.blogPost
-    .findUnique({ where: { slug } })
-    .catch(() => null);
+  const [post, allPosts] = await Promise.all([
+    getBlogPostBySlug(slug),
+    getAllBlogPosts(),
+  ]);
 
   if (!post) notFound();
 
-  const relatedPosts =
-    post.relatedSlugs.length > 0
-      ? await prisma.blogPost
-          .findMany({
-            where: { slug: { in: post.relatedSlugs }, published: true },
-            take: 3,
-          })
-          .catch(() => [])
-      : [];
+  const relatedPosts = allPosts
+    .filter((p) => post.relatedSlugs.includes(p.slug))
+    .slice(0, 2);
 
   const { headings, blocks } = parseMarkdownSections(post.content);
 
   return (
     <>
-      <section className="bg-[var(--color-bg)] bg-tech-grid pt-[132px] pb-12 sm:pt-[152px] sm:pb-16">
-        <div className="mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-14">
-          <div className="max-w-3xl space-y-5">
+      <section className="border-b-2 border-[#0A194E] bg-[#0A24B5] bg-tech-grid-dark pt-[132px] pb-12 text-white sm:pt-[152px] sm:pb-16">
+        <div className="mx-auto grid max-w-[1340px] items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:px-14">
+          <div className="space-y-5 lg:col-span-7">
             <Link
               href="/insights"
-              className="inline-flex items-center gap-1.5 font-mono text-xs text-[var(--color-muted)] hover:text-[var(--color-text)]"
+              className="inline-flex items-center gap-1.5 font-mono text-xs text-[#CBD5E1] hover:text-white"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               <span>Back to Insights</span>
             </Link>
 
             <div className="flex flex-wrap items-center gap-3">
-              <span className="rounded-md border border-[var(--color-border)] bg-[var(--color-surface)] px-2.5 py-1 font-mono text-xs text-[var(--color-primary-bright)]">
+              <span className="rounded-md bg-[#00D4C8] px-2.5 py-1 font-mono text-xs font-bold text-[#0A194E]">
                 {post.category}
               </span>
-              <span className="inline-flex items-center gap-1 font-mono text-xs text-[var(--color-muted)]">
+              <span className="inline-flex items-center gap-1 font-mono text-xs text-[#CBD5E1]">
                 <Clock className="h-3.5 w-3.5" />
                 {post.readingTime}
               </span>
-              <span className="font-mono text-xs text-[var(--color-muted)]">
+              <span className="font-mono text-xs text-[#CBD5E1]">
                 By {post.authorName}
               </span>
             </div>
 
-            <h1 className="font-heading text-3xl font-bold leading-tight text-[var(--color-text)] sm:text-5xl">
+            <h1 className="font-heading text-3xl font-bold leading-tight sm:text-5xl">
               {post.title}
             </h1>
 
-            <p className="text-base leading-relaxed text-[var(--color-muted)] sm:text-lg">
+            <p className="text-base leading-relaxed text-[#E2E8F0] sm:text-lg">
               {post.excerpt}
             </p>
 
             <ShareActions title={post.title} />
           </div>
+
+          {post.coverImage && (
+            <div className="lg:col-span-5">
+              <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border-2 border-[#0A194E] bg-white shadow-[6px_6px_0px_#00D4C8]">
+                <Image
+                  src={post.coverImage}
+                  alt={post.title}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 480px"
+                  className="object-cover"
+                />
+              </div>
+            </div>
+          )}
         </div>
       </section>
 
-      <SectionShell variant="navy">
+      <SectionShell variant="soft">
         <div className="grid gap-12 lg:grid-cols-12">
-          {/* Article Body */}
           <article className="max-w-[72ch] space-y-6 lg:col-span-8">
             {blocks.map((block, idx) => {
               if (block.type === "h2") {
@@ -215,7 +221,7 @@ export default async function InsightArticlePage({
                   <h2
                     key={idx}
                     id={block.id}
-                    className="scroll-mt-24 pt-4 font-heading text-2xl font-bold text-[var(--color-text)] sm:text-3xl"
+                    className="scroll-mt-24 pt-4 font-heading text-2xl font-bold text-[#0A194E] sm:text-3xl"
                   >
                     {block.text}
                   </h2>
@@ -226,7 +232,7 @@ export default async function InsightArticlePage({
                   <h3
                     key={idx}
                     id={block.id}
-                    className="scroll-mt-24 pt-2 font-heading text-xl font-semibold text-[var(--color-text)]"
+                    className="scroll-mt-24 pt-2 font-heading text-xl font-bold text-[#0A194E]"
                   >
                     {block.text}
                   </h3>
@@ -236,7 +242,7 @@ export default async function InsightArticlePage({
                 return (
                   <ul
                     key={idx}
-                    className="list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-[var(--color-muted)]"
+                    className="list-disc space-y-2.5 pl-6 text-base leading-[1.75] text-[#475569]"
                   >
                     {block.items.map((item, itemIdx) => (
                       <li key={itemIdx}>{renderInlineMarkdown(item)}</li>
@@ -248,7 +254,7 @@ export default async function InsightArticlePage({
                 return (
                   <ol
                     key={idx}
-                    className="list-decimal space-y-2.5 pl-6 text-base leading-[1.75] text-[var(--color-muted)]"
+                    className="list-decimal space-y-2.5 pl-6 text-base leading-[1.75] text-[#475569]"
                   >
                     {block.items.map((item, itemIdx) => (
                       <li key={itemIdx}>{renderInlineMarkdown(item)}</li>
@@ -259,25 +265,24 @@ export default async function InsightArticlePage({
               return (
                 <p
                   key={idx}
-                  className="text-base leading-[1.75] text-[var(--color-muted)]"
+                  className="text-base leading-[1.75] text-[#475569]"
                 >
                   {renderInlineMarkdown(block.text)}
                 </p>
               );
             })}
 
-            {/* Consultation CTA inside article */}
-            <div className="mt-12 rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 sm:p-8">
-              <h2 className="font-heading text-xl font-bold text-[var(--color-text)]">
+            <div className="mt-12 rounded-2xl border-2 border-[#0A194E] bg-[#0B4646] p-6 text-white shadow-[5px_5px_0px_#0A194E] sm:p-8">
+              <h2 className="font-heading text-xl font-bold">
                 Planning a similar system for your organization?
               </h2>
-              <p className="mt-2 text-sm text-[var(--color-muted)]">
+              <p className="mt-2 text-sm text-[#E2E8F0]">
                 Speak with the ALBRACHAR engineering team about architecture,
                 AI integration, or custom software delivery.
               </p>
               <Link
                 href="/contact"
-                className="mt-4 inline-flex items-center gap-2 rounded-lg bg-[var(--color-primary)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--color-primary-bright)]"
+                className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-[#0A194E] bg-[#F5B700] px-5 py-2.5 text-sm font-bold text-[#0A194E] hover:bg-white"
               >
                 <span>Start a Conversation</span>
                 <ArrowRight className="h-4 w-4" />
@@ -285,7 +290,6 @@ export default async function InsightArticlePage({
             </div>
           </article>
 
-          {/* Sticky Sidebar TOC */}
           <aside className="hidden lg:col-span-4 lg:block">
             <TableOfContents headings={headings} />
           </aside>
@@ -294,7 +298,7 @@ export default async function InsightArticlePage({
 
       {relatedPosts.length > 0 && (
         <SectionShell variant="default" compact>
-          <h2 className="mb-8 font-heading text-2xl font-bold text-[var(--color-text)]">
+          <h2 className="mb-8 font-heading text-2xl font-bold text-[#0A194E]">
             Related Articles
           </h2>
           <div className="grid gap-6 md:grid-cols-2">
@@ -302,15 +306,15 @@ export default async function InsightArticlePage({
               <Link
                 key={rel.slug}
                 href={`/insights/${rel.slug}`}
-                className="group rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-6 transition-colors hover:border-[var(--color-primary-bright)]"
+                className="group rounded-2xl border-2 border-[#0A194E] bg-white p-6 shadow-[4px_4px_0px_#0A194E] transition-transform hover:-translate-y-1"
               >
-                <span className="font-mono text-xs text-[var(--color-primary-bright)]">
+                <span className="font-mono text-xs font-bold text-[#0A24B5]">
                   {rel.category} · {rel.readingTime}
                 </span>
-                <h3 className="mt-2 font-heading text-lg font-bold text-[var(--color-text)] group-hover:text-[var(--color-primary-bright)]">
+                <h3 className="mt-2 font-heading text-lg font-bold text-[#0A194E] group-hover:text-[#0A24B5]">
                   {rel.title}
                 </h3>
-                <p className="mt-2 line-clamp-2 text-sm text-[var(--color-muted)]">
+                <p className="mt-2 line-clamp-2 text-sm text-[#475569]">
                   {rel.excerpt}
                 </p>
               </Link>
