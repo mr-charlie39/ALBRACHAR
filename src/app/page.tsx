@@ -35,8 +35,8 @@ export default async function HomePage() {
     <>
       <OrganizationSchema />
       <HeroSection />
-      <ServicesShowcase services={services} />
       <LeadershipPreviewSection members={teamMembers} />
+      <ServicesShowcase services={services} />
       <LayeredCapabilitiesSection />
       <FeaturedWorkSection projects={projects} />
       <WhyAlbracharSection />
