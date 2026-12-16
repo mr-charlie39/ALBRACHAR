@@ -61,9 +61,9 @@ export function HeroSection() {
       />
 
       <div className="relative mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-14">
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-10">
           {/* Left: Brochure Hero Headline & CTAs */}
-          <div className="space-y-6 lg:col-span-6">
+          <div className="min-w-0 space-y-6 lg:col-span-6">
             <motion.div {...fadeUp(0)}>
               <span className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[#0A194E] px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-widest text-[#00D4C8]">
                 <Sparkles className="h-3.5 w-3.5 text-[#F5B700]" />
@@ -138,7 +138,7 @@ export function HeroSection() {
           </div>
 
           {/* Right: Interactive Brochure Engineering Canvas */}
-          <motion.div {...fadeUp(0.2)} className="lg:col-span-6">
+          <motion.div {...fadeUp(0.2)} className="min-w-0 lg:col-span-6">
             <EngineeringCanvas />
           </motion.div>
         </div>

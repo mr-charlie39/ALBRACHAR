@@ -79,12 +79,12 @@ export function FloatingAiAssistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <div className="fixed bottom-4 right-4 z-50 flex flex-col items-end gap-3 sm:bottom-5 sm:right-5">
       {open && (
         <div
           role="dialog"
           aria-label="ALBRACHAR Assistant"
-          className="flex w-[350px] sm:w-[400px] flex-col overflow-hidden rounded-3xl border border-[#0A194E]/15 bg-white shadow-2xl"
+          className="flex w-[calc(100vw-2rem)] max-w-[390px] flex-col overflow-hidden rounded-3xl border border-[#0A194E]/15 bg-white shadow-2xl"
         >
           {/* Dark Midnight Navy Header */}
           <div className="flex items-center justify-between bg-[#0A194E] px-4 py-3.5 text-white">

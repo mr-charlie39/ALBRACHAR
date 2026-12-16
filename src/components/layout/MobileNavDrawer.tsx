@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { usePathname } from "next/navigation";
 import { X, ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { NavServiceItem } from "./SiteHeader";
@@ -19,12 +18,7 @@ export function MobileNavDrawer({
   onClose,
   services,
 }: MobileNavDrawerProps) {
-  const pathname = usePathname();
   const [servicesExpanded, setServicesExpanded] = useState(false);
-
-  useEffect(() => {
-    onClose();
-  }, [pathname, onClose]);
 
   useEffect(() => {
     if (!open) return;
@@ -50,28 +44,30 @@ export function MobileNavDrawer({
       role="dialog"
       aria-modal="true"
       aria-label="Mobile Navigation"
-      className="fixed inset-0 z-50 lg:hidden"
+      className="fixed inset-0 z-[60] lg:hidden"
     >
       <div
-        className="fixed inset-0 bg-[#101827]/60 backdrop-blur-sm"
+        className="fixed inset-0 bg-[#0A194E]/60 backdrop-blur-sm"
         onClick={onClose}
         aria-hidden="true"
       />
 
-      <div className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col border-l-2 border-[#101827] bg-white shadow-2xl">
-        <div className="flex h-[68px] items-center justify-between border-b border-[var(--color-border)] px-5">
-          <Image
-            src="/brand/albrachar-logo-horizontal-light.svg"
-            alt="ALBRACHAR"
-            width={150}
-            height={32}
-            className="h-7 w-auto"
-          />
+      <div className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col border-l-2 border-[#0A194E] bg-white shadow-2xl">
+        <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-[var(--color-border)] px-5">
+          <Link href="/" onClick={onClose}>
+            <Image
+              src="/brand/albrachar-logo-horizontal-light.svg"
+              alt="ALBRACHAR"
+              width={150}
+              height={32}
+              className="h-7 w-auto"
+            />
+          </Link>
           <button
             type="button"
             onClick={onClose}
             aria-label="Close navigation menu"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#101827] bg-white text-[#101827] cursor-pointer"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border-2 border-[#0A194E] bg-white text-[#0A194E] cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
@@ -79,27 +75,23 @@ export function MobileNavDrawer({
 
         <nav
           aria-label="Mobile Navigation Links"
-          className="flex-1 overflow-y-auto px-5 py-6 space-y-2"
+          className="flex-1 overflow-y-auto px-5 py-6 space-y-1.5"
         >
           <Link
             href="/"
-            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#101827] hover:bg-[#F8FAFC]"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
           >
             Home
           </Link>
-          <Link
-            href="/about"
-            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#101827] hover:bg-[#F8FAFC]"
-          >
-            About
-          </Link>
 
+          {/* Expandable Services Accordion */}
           <div className="rounded-xl border border-[var(--color-border)] bg-[#F8FAFC]">
             <button
               type="button"
               onClick={() => setServicesExpanded((prev) => !prev)}
               aria-expanded={servicesExpanded}
-              className="flex w-full items-center justify-between px-3 py-2.5 text-base font-semibold text-[#101827] cursor-pointer"
+              className="flex w-full items-center justify-between px-3 py-2.5 text-base font-semibold text-[#0A194E] cursor-pointer"
             >
               <span>Services</span>
               <ChevronDown
@@ -114,7 +106,8 @@ export function MobileNavDrawer({
               <div className="border-t border-[var(--color-border)] px-3 py-2 space-y-1">
                 <Link
                   href="/services"
-                  className="block rounded-md px-2 py-1.5 text-sm font-bold text-[#2563EB] hover:bg-white"
+                  onClick={onClose}
+                  className="block rounded-md px-2 py-1.5 text-sm font-bold text-[#0A24B5] hover:bg-white"
                 >
                   All Services Overview →
                 </Link>
@@ -122,7 +115,8 @@ export function MobileNavDrawer({
                   <Link
                     key={service.slug}
                     href={`/services/${service.slug}`}
-                    className="block rounded-md px-2 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#101827]"
+                    onClick={onClose}
+                    className="block rounded-md px-2 py-1.5 text-sm text-[#475569] hover:bg-white hover:text-[#0A194E]"
                   >
                     {service.title}
                   </Link>
@@ -132,29 +126,54 @@ export function MobileNavDrawer({
           </div>
 
           <Link
-            href="/work"
-            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#101827] hover:bg-[#F8FAFC]"
+            href="/solutions"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
           >
-            Work
+            Solutions
+          </Link>
+          <Link
+            href="/industries"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
+          >
+            Industries
+          </Link>
+          <Link
+            href="/work"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
+          >
+            Projects &amp; Work
+          </Link>
+          <Link
+            href="/about"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
+          >
+            Company &amp; Leadership
           </Link>
           <Link
             href="/insights"
-            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#101827] hover:bg-[#F8FAFC]"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
           >
             Insights
           </Link>
           <Link
             href="/contact"
-            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#101827] hover:bg-[#F8FAFC]"
+            onClick={onClose}
+            className="block rounded-lg px-3 py-2.5 text-base font-semibold text-[#0A194E] hover:bg-[#EBF6FF]"
           >
-            Contact
+            Contact Us
           </Link>
         </nav>
 
-        <div className="border-t border-[var(--color-border)] p-5">
+        <div className="shrink-0 border-t border-[var(--color-border)] p-5">
           <Link
             href="/contact"
-            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#101827] bg-[#2563EB] px-4 py-3 text-sm font-semibold text-white shadow-[3px_3px_0px_#101827]"
+            onClick={onClose}
+            className="flex w-full items-center justify-center gap-2 rounded-lg border-2 border-[#0A194E] bg-[#0A24B5] px-4 py-3 text-sm font-semibold text-white shadow-[3px_3px_0px_#0A194E]"
           >
             <span>Start a Project</span>
             <ArrowRight className="h-4 w-4" />
