@@ -97,8 +97,8 @@ export default async function InsightsPage() {
         <TechAndReviewsStrip highlights={highlights} />
       </SectionShell>
 
-      {/* Upcoming Editorial Roadmap */}
-      <SectionShell variant="soft">
+      {/* Upcoming Editorial Roadmap — Dual-Row Horizontal Flow */}
+      <SectionShell variant="soft" className="overflow-hidden">
         <div className="mb-8 max-w-2xl space-y-2">
           <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0A24B5]">
             EDITORIAL ROADMAP
@@ -108,27 +108,62 @@ export default async function InsightsPage() {
           </h2>
           <p className="text-sm text-[#475569]">
             Topics currently in research and drafting by the ALBRACHAR
-            engineering team.
+            engineering team (hover any card to pause).
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          {editorialRoadmap.map((topic) => (
-            <div
-              key={topic.number}
-              className="rounded-xl border-2 border-[#0A194E]/15 bg-white p-4"
-            >
-              <div className="flex items-center justify-between font-mono text-[10px] text-[#475569]">
-                <span>#{String(topic.number).padStart(2, "0")}</span>
-                <span className="font-bold text-[#0A24B5]">
-                  {topic.category}
-                </span>
-              </div>
-              <p className="mt-2 text-xs font-semibold leading-relaxed text-[#0A194E]">
-                {topic.title}
-              </p>
+        <div className="space-y-4">
+          {/* Row 1: Topics 1–10 flowing left */}
+          <div className="marquee-container overflow-hidden py-1">
+            <div className="animate-marquee-left gap-4">
+              {[...editorialRoadmap.slice(0, 10), ...editorialRoadmap.slice(0, 10)].map(
+                (topic, idx) => (
+                  <div
+                    key={`topic1-${topic.number}-${idx}`}
+                    className="w-[290px] shrink-0 rounded-xl border-2 border-[#0A194E] bg-white p-4 shadow-[3px_3px_0px_#0A194E] sm:w-[320px]"
+                  >
+                    <div className="flex items-center justify-between font-mono text-[10px]">
+                      <span className="font-bold text-[#475569]">
+                        #{String(topic.number).padStart(2, "0")}
+                      </span>
+                      <span className="rounded-full bg-[#EBF6FF] px-2.5 py-0.5 font-bold text-[#0A24B5]">
+                        {topic.category}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-xs font-bold leading-relaxed text-[#0A194E]">
+                      {topic.title}
+                    </p>
+                  </div>
+                )
+              )}
             </div>
-          ))}
+          </div>
+
+          {/* Row 2: Topics 11–20 flowing right */}
+          <div className="marquee-container overflow-hidden py-1">
+            <div className="animate-marquee-right gap-4">
+              {[...editorialRoadmap.slice(10), ...editorialRoadmap.slice(10)].map(
+                (topic, idx) => (
+                  <div
+                    key={`topic2-${topic.number}-${idx}`}
+                    className="w-[290px] shrink-0 rounded-xl border-2 border-[#0A194E] bg-white p-4 shadow-[3px_3px_0px_#0A24B5] sm:w-[320px]"
+                  >
+                    <div className="flex items-center justify-between font-mono text-[10px]">
+                      <span className="font-bold text-[#475569]">
+                        #{String(topic.number).padStart(2, "0")}
+                      </span>
+                      <span className="rounded-full bg-[#FFFBEB] px-2.5 py-0.5 font-bold text-[#B45309]">
+                        {topic.category}
+                      </span>
+                    </div>
+                    <p className="mt-2.5 text-xs font-bold leading-relaxed text-[#0A194E]">
+                      {topic.title}
+                    </p>
+                  </div>
+                )
+              )}
+            </div>
+          </div>
         </div>
       </SectionShell>
     </>

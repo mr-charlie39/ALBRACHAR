@@ -3,13 +3,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, Clock } from "lucide-react";
-import { getBlogPostBySlug, getAllBlogPosts } from "@/lib/catalog";
+import { getBlogPostBySlug, getAllBlogPosts, getAllHighlights } from "@/lib/catalog";
 import { SectionShell } from "@/components/ui/section-shell";
 import {
   TableOfContents,
   type TocHeading,
 } from "@/components/insights/TableOfContents";
 import { ShareActions } from "@/components/insights/ShareActions";
+import { TechAndReviewsStrip } from "@/components/shared/TechAndReviewsStrip";
 
 export const dynamic = "force-dynamic";
 
@@ -146,9 +147,10 @@ export default async function InsightArticlePage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [post, allPosts] = await Promise.all([
+  const [post, allPosts, highlights] = await Promise.all([
     getBlogPostBySlug(slug),
     getAllBlogPosts(),
+    getAllHighlights(),
   ]);
 
   if (!post) notFound();
@@ -194,6 +196,19 @@ export default async function InsightArticlePage({
             </p>
 
             <ShareActions title={post.title} />
+
+            {post.tags.length > 0 && (
+              <div className="flex flex-wrap gap-2 pt-1">
+                {post.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="rounded-md border border-white/25 bg-[#0A194E] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#00D4C8]"
+                  >
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
 
           {post.coverImage && (
@@ -213,6 +228,29 @@ export default async function InsightArticlePage({
       </section>
 
       <SectionShell variant="soft">
+        {/* Engineering Article Flow Strip */}
+        <div className="mb-10 grid gap-3 sm:grid-cols-4">
+          {[
+            { step: "01", title: "Problem Context", desc: "Real operational bottleneck" },
+            { step: "02", title: "Architecture", desc: "Data & system boundaries" },
+            { step: "03", title: "Implementation", desc: "Production stack & patterns" },
+            { step: "04", title: "Outcome", desc: "Maintainable business impact" },
+          ].map((item) => (
+            <div
+              key={item.step}
+              className="rounded-xl border-2 border-[#0A194E] bg-white p-4 shadow-[3px_3px_0px_#0A194E]"
+            >
+              <span className="font-mono text-[10px] font-bold text-[#0A24B5]">
+                STEP {item.step}
+              </span>
+              <div className="mt-1 font-heading text-sm font-bold text-[#0A194E]">
+                {item.title}
+              </div>
+              <div className="text-xs text-[#475569]">{item.desc}</div>
+            </div>
+          ))}
+        </div>
+
         <div className="grid gap-12 lg:grid-cols-12">
           <article className="max-w-[72ch] space-y-6 lg:col-span-8">
             {blocks.map((block, idx) => {
@@ -296,8 +334,15 @@ export default async function InsightArticlePage({
         </div>
       </SectionShell>
 
+      <SectionShell variant="default">
+        <TechAndReviewsStrip
+          technologies={post.tags}
+          highlights={highlights}
+        />
+      </SectionShell>
+
       {relatedPosts.length > 0 && (
-        <SectionShell variant="default" compact>
+        <SectionShell variant="soft" compact>
           <h2 className="mb-8 font-heading text-2xl font-bold text-[#0A194E]">
             Related Articles
           </h2>

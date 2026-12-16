@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, MapPin, ShieldCheck, Layers, Cpu, Target } from "lucide-react";
+import { ArrowRight, MapPin, ShieldCheck, Layers, Cpu, Target, Handshake } from "lucide-react";
 import { getAllTeamMembers, getAllHighlights } from "@/lib/catalog";
 import { SectionShell } from "@/components/ui/section-shell";
 import { Reveal } from "@/components/animations/Reveal";
@@ -150,16 +150,21 @@ export default async function AboutPage() {
         </div>
       </SectionShell>
 
-      {/* 4. Leadership & Founders Deep-Dive */}
+      {/* 4. Leadership & Founders Deep-Dive (Reference Layout) */}
       <SectionShell variant="soft">
-        <Reveal className="mb-12 max-w-2xl space-y-3">
-          <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0A24B5]">
-            LEADERSHIP TEAM
-          </span>
-          <h2 className="font-heading text-3xl font-bold text-[#0A194E]">
-            Founders &amp; Core Leadership
+        <Reveal className="mb-12 text-center space-y-2.5">
+          <div className="flex items-center justify-center gap-3">
+            <span className="h-px w-8 bg-[#0A194E]/30" />
+            <span className="font-mono text-xs font-bold uppercase tracking-widest text-[#0A194E]">
+              OUR LEADERSHIP
+            </span>
+            <span className="h-px w-8 bg-[#0A194E]/30" />
+          </div>
+          <h2 className="font-heading text-3xl font-bold text-[#0A194E] sm:text-4xl">
+            Founders &amp; Core{" "}
+            <span className="text-[#0A24B5]">Leadership</span>
           </h2>
-          <p className="text-base text-[#475569]">
+          <p className="mx-auto max-w-xl text-sm text-[#475569] sm:text-base">
             Every engagement is guided directly by our founding team.
           </p>
         </Reveal>
@@ -171,6 +176,17 @@ export default async function AboutPage() {
             </Reveal>
           ))}
         </div>
+
+        {/* Bottom Collaboration Tagline Strip */}
+        <Reveal delay={0.12} className="mt-8">
+          <div className="flex flex-col items-center justify-center gap-3 rounded-2xl border border-[#0A194E]/15 bg-[#EBF6FF] px-6 py-4 text-center sm:flex-row">
+            <Handshake className="h-6 w-6 text-[#0A24B5]" />
+            <span className="hidden h-5 w-px bg-[#0A194E]/20 sm:inline-block" />
+            <p className="font-heading text-sm font-bold text-[#0A194E] sm:text-base">
+              Together, we build innovative solutions for a smarter tomorrow.
+            </p>
+          </div>
+        </Reveal>
 
         {/* 5. CEO Engineering & Academic Spotlight */}
         <Reveal delay={0.15} className="mt-10">

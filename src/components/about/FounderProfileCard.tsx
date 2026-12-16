@@ -1,7 +1,9 @@
 import Image from "next/image";
-import { ExternalLink } from "lucide-react";
+import Link from "next/link";
+import { GraduationCap, Code2, ExternalLink } from "lucide-react";
 
 export interface FounderProfileProps {
+  slug: string;
   name: string;
   role: string;
   tagline: string;
@@ -15,100 +17,110 @@ export interface FounderProfileProps {
 }
 
 export function FounderProfileCard({ member }: { member: FounderProfileProps }) {
+  const isCeo = member.slug === "muhammad-ali-abid";
+  const badgeLabel = isCeo ? "FOUNDER & CEO" : "CO-FOUNDER";
+  const eduHeading = isCeo
+    ? "EDUCATION & ACHIEVEMENTS"
+    : member.slug === "affan-tahir"
+      ? "EDUCATION & LEADERSHIP"
+      : "EDUCATION & EXPERTISE";
+
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border-2 border-[#101827] bg-white shadow-[5px_5px_0px_#101827]">
-      <div className="relative aspect-[4/5] w-full overflow-hidden border-b-2 border-[#101827] bg-[#F8FAFC]">
-        <Image
-          src={member.avatarUrl}
-          alt={member.name}
-          fill
-          sizes="(max-width: 768px) 100vw, 380px"
-          className="object-cover object-top"
+    <article className="flex h-full flex-col overflow-hidden rounded-3xl border border-[#0A194E]/15 bg-white p-4 shadow-lg">
+      {/* Top Portrait Frame with Dark Navy Corner Accent & Overlapping Blue Pill */}
+      <div className="relative mb-5">
+        <div
+          aria-hidden="true"
+          className="absolute top-2 -left-1.5 bottom-3 right-4 rounded-2xl bg-[#0A194E]"
         />
-      </div>
+        <div className="relative aspect-[4/3.8] w-full overflow-hidden rounded-2xl border border-[#0A194E]/15 bg-[#EBF6FF]">
+          <Image
+            src={member.avatarUrl}
+            alt={member.name}
+            fill
+            sizes="(max-width: 768px) 100vw, 380px"
+            className="object-cover object-top"
+          />
 
-      <div className="flex flex-1 flex-col justify-between p-6 sm:p-7">
-        <div className="space-y-4">
-          <div>
-            <h3 className="font-heading text-2xl font-bold text-[var(--color-text)]">
-              {member.name}
-            </h3>
-            <p className="mt-1 font-mono text-xs text-[var(--color-primary-bright)]">
-              {member.role}
-            </p>
-            <p className="mt-1 text-xs text-[var(--color-muted)]">
-              {member.tagline}
-            </p>
-          </div>
-
-          <p className="text-sm leading-relaxed text-[var(--color-muted)]">
-            {member.bio}
-          </p>
-
-          {member.education && (
-            <div className="rounded-lg border border-[var(--color-border)] bg-[var(--color-bg-soft)] p-3.5">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-accent)]">
-                EDUCATION &amp; HONORS
-              </div>
-              <p className="mt-1 text-xs leading-relaxed text-[var(--color-text)]">
-                {member.education}
-              </p>
-            </div>
-          )}
-
-          {member.experience.length > 0 && (
-            <div className="space-y-1.5">
-              <div className="font-mono text-[10px] uppercase tracking-wider text-[var(--color-muted)]">
-                EXPERIENCE &amp; LEADERSHIP
-              </div>
-              <ul className="space-y-1 text-xs text-[var(--color-text)]">
-                {member.experience.map((exp) => (
-                  <li key={exp} className="flex items-start gap-2">
-                    <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-[var(--color-primary-bright)]" />
-                    <span>{exp}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
+          {/* Top-right LinkedIn / Contact icon */}
+          {member.linkedinUrl ? (
+            <a
+              href={member.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${member.name} LinkedIn`}
+              className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A194E] text-xs font-bold text-white shadow hover:bg-[#0A24B5]"
+            >
+              in
+            </a>
+          ) : (
+            <Link
+              href="/contact"
+              aria-label={`Connect with ${member.name}`}
+              className="absolute top-3 right-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#0A194E] text-xs font-bold text-white shadow hover:bg-[#0A24B5]"
+            >
+              in
+            </Link>
           )}
         </div>
 
-        <div className="mt-6 space-y-4 border-t border-[var(--color-border)] pt-4">
-          <div className="flex flex-wrap gap-1.5">
-            {member.specialties.map((spec) => (
-              <span
-                key={spec}
-                className="rounded-md border border-[var(--color-border)] bg-[var(--color-bg-soft)] px-2.5 py-1 font-mono text-[11px] text-[var(--color-text)]"
-              >
-                {spec}
-              </span>
-            ))}
+        {/* Overlapping Role Pill Badge */}
+        <div className="relative z-10 -mt-3.5 ml-3 inline-block">
+          <span className="inline-block rounded-full bg-[#0A24B5] px-4 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-white shadow-md">
+            {badgeLabel}
+          </span>
+        </div>
+      </div>
+
+      {/* Name, Bio & Two Soft Info Boxes */}
+      <div className="flex flex-1 flex-col justify-between px-1.5 pb-2">
+        <div className="space-y-3">
+          <h3 className="font-heading text-2xl font-bold text-[#0A194E]">
+            {member.name}
+          </h3>
+          <p className="text-xs leading-relaxed text-[#475569] sm:text-sm">
+            {member.bio}
+          </p>
+        </div>
+
+        <div className="mt-5 space-y-2.5">
+          {member.education && (
+            <div className="flex items-start gap-3 rounded-xl bg-[#F1F5F9] p-3.5">
+              <GraduationCap className="mt-0.5 h-5 w-5 shrink-0 text-[#0A24B5]" />
+              <div>
+                <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A194E]">
+                  {eduHeading}
+                </div>
+                <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                  {member.education}
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div className="flex items-start gap-3 rounded-xl bg-[#F1F5F9] p-3.5">
+            <Code2 className="mt-0.5 h-5 w-5 shrink-0 text-[#0A24B5]" />
+            <div>
+              <div className="font-mono text-[10px] font-bold uppercase tracking-wider text-[#0A194E]">
+                KEY EXPERTISE
+              </div>
+              <p className="mt-0.5 text-xs leading-relaxed text-[#475569]">
+                {member.specialties.join(" • ")}
+              </p>
+            </div>
           </div>
 
-          {(member.linkedinUrl || member.githubUrl) && (
-            <div className="flex items-center gap-4 pt-1">
-              {member.linkedinUrl && (
-                <a
-                  href={member.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-primary-bright)] hover:underline"
-                >
-                  <span>LinkedIn</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
-              {member.githubUrl && (
-                <a
-                  href={member.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 text-xs font-medium text-[var(--color-primary-bright)] hover:underline"
-                >
-                  <span>GitHub</span>
-                  <ExternalLink className="h-3 w-3" />
-                </a>
-              )}
+          {member.githubUrl && (
+            <div className="pt-1">
+              <a
+                href={member.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 text-xs font-bold text-[#0A24B5] hover:underline"
+              >
+                <span>GitHub Profile</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
             </div>
           )}
         </div>
