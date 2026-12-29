@@ -289,7 +289,7 @@ export function FloatingAiAssistant() {
           alt="ALBRACHAR Assistant"
           width={28}
           height={28}
-          className="h-7 w-7"
+          className="animate-logo3d-sway h-7 w-7"
         />
         <span className="absolute right-0 bottom-0 h-3.5 w-3.5 rounded-full border-2 border-white bg-[#10B981]" />
       </button>

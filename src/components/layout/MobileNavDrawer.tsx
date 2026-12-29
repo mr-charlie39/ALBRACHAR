@@ -2,9 +2,9 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { X, ChevronDown, ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Logo3D } from "@/components/ui/Logo3D";
 import type { NavServiceItem } from "./SiteHeader";
 
 interface MobileNavDrawerProps {
@@ -54,14 +54,16 @@ export function MobileNavDrawer({
 
       <div className="fixed inset-y-0 right-0 flex w-full max-w-sm flex-col border-l-2 border-[#0A194E] bg-white shadow-2xl">
         <div className="flex h-[68px] shrink-0 items-center justify-between border-b border-[var(--color-border)] px-5">
-          <Link href="/" onClick={onClose}>
-            <Image
-              src="/brand/albrachar-logo-horizontal-light.svg"
-              alt="ALBRACHAR"
-              width={150}
-              height={32}
-              className="h-7 w-auto"
-            />
+          <Link
+            href="/"
+            onClick={onClose}
+            className="flex items-center gap-2.5"
+            aria-label="ALBRACHAR Home"
+          >
+            <Logo3D size={38} rings={false} decorative />
+            <span className="font-heading text-[17px] font-bold tracking-[0.16em] text-[#0A194E]">
+              ALBRACHAR
+            </span>
           </Link>
           <button
             type="button"

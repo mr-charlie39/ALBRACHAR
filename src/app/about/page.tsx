@@ -7,6 +7,7 @@ import { SectionShell } from "@/components/ui/section-shell";
 import { Reveal } from "@/components/animations/Reveal";
 import { SharpIcon3D } from "@/components/ui/SharpIcon3D";
 import { FounderProfileCard } from "@/components/about/FounderProfileCard";
+import { Logo3D } from "@/components/ui/Logo3D";
 import { TechAndReviewsStrip } from "@/components/shared/TechAndReviewsStrip";
 
 export const dynamic = "force-dynamic";
@@ -75,7 +76,7 @@ export default async function AboutPage() {
               fragmented workflows with reliable, custom-engineered software.
             </p>
           </div>
-          <div className="lg:col-span-5">
+          <div className="relative lg:col-span-5">
             <div className="relative aspect-[16/10] overflow-hidden rounded-2xl border-2 border-[#0A194E] bg-white shadow-[6px_6px_0px_#F5B700]">
               <Image
                 src="/images/engineering-collaboration.jpg"
@@ -84,6 +85,10 @@ export default async function AboutPage() {
                 sizes="(max-width: 1024px) 100vw, 480px"
                 className="object-cover"
               />
+            </div>
+            {/* Animated 3D logo badge on the hero image corner */}
+            <div className="absolute -bottom-8 -left-3 z-10 hidden sm:block">
+              <Logo3D size={104} variant="plate" scrollLinked decorative />
             </div>
           </div>
         </div>
@@ -99,6 +104,9 @@ export default async function AboutPage() {
             <h2 className="font-heading text-3xl font-bold text-[#0A194E]">
               Building Technology. Empowering Businesses.
             </h2>
+            <div className="pt-4 pl-2">
+              <Logo3D size={132} scrollLinked />
+            </div>
           </Reveal>
           <Reveal
             delay={0.1}

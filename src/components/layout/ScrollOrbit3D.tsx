@@ -4,6 +4,7 @@
 // Flat colours only (no gradients), pointer-events none, aria-hidden,
 // respects prefers-reduced-motion. Zero dependencies.
 import { useEffect, useRef } from "react";
+import Image from "next/image";
 
 export function ScrollOrbit3D() {
   const ref = useRef<HTMLDivElement>(null);
@@ -54,14 +55,17 @@ export function ScrollOrbit3D() {
         {ring(520, "#0A24B5", "rotateX(0deg)")}
         {ring(400, "#00D4C8", "rotateY(68deg)")}
         {ring(280, "#F5B700", "rotateX(64deg) rotateY(24deg)")}
-        {/* Wireframe A monogram */}
-        <svg viewBox="0 0 100 100" style={{
-          position: "absolute", inset: 0, margin: "auto",
-          width: "34%", height: "34%",
-        }}>
-          <path d="M50 8 L92 92 H74 L50 40 L26 92 H8 Z M38 68 H62"
-            fill="none" stroke="#0A194E" strokeWidth="3" />
-        </svg>
+        {/* ALBRACHAR AB monogram at the centre of the orbit */}
+        <Image
+          src="/brand/albrachar-monogram-light.svg"
+          alt=""
+          width={240}
+          height={240}
+          style={{
+            position: "absolute", inset: 0, margin: "auto",
+            width: "34%", height: "34%",
+          }}
+        />
         {node("8%", "46%", "#00D4C8")}
         {node("88%", "30%", "#F5B700")}
         {node("62%", "90%", "#0A24B5")}
