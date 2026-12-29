@@ -1,10 +1,16 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { contactFormSchema } from "@/lib/validations/contact";
+import { rateLimit, assertSameOrigin, readJsonBody } from "@/lib/rate-limit";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request, "contact", 3, 600_000);
+  if (limited) return limited;
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
   try {
-    const body = await request.json();
+    const { body, error } = await readJsonBody(request, 16_384);
+    if (error) return error;
     const parsed = contactFormSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -22,7 +28,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true }, { status: 200 });
     }
 
-    const submission = await prisma.contactSubmission.create({
+    await prisma.contactSubmission.create({
       data: {
         name: parsed.data.name,
         email: parsed.data.email,
@@ -34,7 +40,7 @@ export async function POST(request: Request) {
       },
     });
 
-    return NextResponse.json({ ok: true, id: submission.id }, { status: 201 });
+    return NextResponse.json({ ok: true }, { status: 201 });
   } catch {
     return NextResponse.json(
       { error: "Unable to submit your inquiry right now. Please try again." },

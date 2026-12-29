@@ -14,6 +14,8 @@ export const metadata: Metadata = {
   title: "Solutions | ALBRACHAR",
   description:
     "Explore ALBRACHAR's engineered solutions across Custom SaaS, RAG & AI Agents, Enterprise ERP, and Workflow Automation.",
+  alternates: { canonical: "/solutions" },
+  openGraph: { url: "/solutions" },
 };
 
 const solutionBlocks = [

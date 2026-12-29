@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   title: "Contact & Consultation | ALBRACHAR",
   description:
     "Start a conversation with ALBRACHAR about custom software, AI systems, enterprise ERP, or digital growth.",
+  alternates: { canonical: "/contact" },
+  openGraph: { url: "/contact" },
 };
 
 export default function ContactPage() {

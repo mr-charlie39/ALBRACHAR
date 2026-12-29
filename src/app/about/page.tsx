@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   title: "About ALBRACHAR | Leadership, Mission & Engineering",
   description:
     "Meet the founders of ALBRACHAR—Muhammad Ali Abid, Affan Tahir, and Muhammad Abdullah—headquartered in Gujrat, Punjab, Pakistan.",
+  alternates: { canonical: "/about" },
+  openGraph: { url: "/about" },
 };
 
 const operatingPrinciples = [

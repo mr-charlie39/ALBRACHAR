@@ -5,7 +5,6 @@ import {
   getAllHighlights,
   getAllBlogPosts,
 } from "@/lib/catalog";
-import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
 import { HeroSection } from "@/components/home/HeroSection";
 import { ServicesShowcase } from "@/components/home/ServicesShowcase";
 import { LeadershipPreviewSection } from "@/components/home/LeadershipPreviewSection";
@@ -33,7 +32,6 @@ export default async function HomePage() {
 
   return (
     <>
-      <OrganizationSchema />
       <HeroSection />
       <LeadershipPreviewSection members={teamMembers} />
       <ServicesShowcase services={services} />

@@ -10,6 +10,8 @@ export const metadata: Metadata = {
   title: "Portfolio & Case Studies | ALBRACHAR",
   description:
     "Explore ALBRACHAR's prioritized software, AI, enterprise ERP, mobile, and experimental engineering projects.",
+  alternates: { canonical: "/work" },
+  openGraph: { url: "/work" },
 };
 
 export default async function WorkPage() {

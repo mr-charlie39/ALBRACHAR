@@ -138,6 +138,12 @@ export async function generateMetadata({
   return {
     title: post.seoTitle,
     description: post.seoDescription,
+    alternates: { canonical: `/insights/${slug}` },
+    openGraph: {
+      url: `/insights/${slug}`,
+      title: post.seoTitle,
+      description: post.seoDescription,
+    },
   };
 }
 

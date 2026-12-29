@@ -4,6 +4,8 @@ import { SectionShell } from "@/components/ui/section-shell";
 export const metadata: Metadata = {
   title: "Privacy Policy | ALBRACHAR",
   description: "Privacy Policy for ALBRACHAR website and consultation inquiries.",
+  alternates: { canonical: "/privacy" },
+  openGraph: { url: "/privacy" },
 };
 
 export default function PrivacyPage() {

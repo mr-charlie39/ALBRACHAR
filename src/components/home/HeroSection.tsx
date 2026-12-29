@@ -47,7 +47,8 @@ export function HeroSection() {
         muted
         loop
         playsInline
-        preload="auto"
+        preload="metadata"
+        poster="/brand/company-reel-poster.jpg"
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 h-full w-full object-cover opacity-75"
       >

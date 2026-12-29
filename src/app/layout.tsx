@@ -6,6 +6,8 @@ import { LenisProvider } from "@/components/providers/LenisProvider";
 import { SiteHeader, type NavServiceItem } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { FloatingAiAssistant } from "@/components/layout/FloatingAiAssistant";
+import { OrganizationSchema } from "@/components/seo/OrganizationSchema";
+import { ScrollOrbit3D } from "@/components/layout/ScrollOrbit3D";
 
 const spaceGrotesk = Space_Grotesk({
   subsets: ["latin"],
@@ -38,6 +40,22 @@ export const metadata: Metadata = {
   },
   description:
     "ALBRACHAR designs and builds custom software, AI-powered systems, enterprise ERP/CRM platforms, and digital growth solutions.",
+  keywords: [
+    "ALBRACHAR",
+    "custom software development",
+    "AI solutions",
+    "RAG",
+    "ERP development",
+    "CRM development",
+    "web application development",
+    "Pakistan software company",
+  ],
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
+  },
   icons: {
     icon: "/brand/albrachar-favicon-32.png",
     apple: "/brand/albrachar-app-icon-512.png",
@@ -52,9 +70,9 @@ export const metadata: Metadata = {
       "Building technology. Empowering businesses. Creating the future.",
     images: [
       {
-        url: "/brand/albrachar-brand-sheet-4k.png",
-        width: 3840,
-        height: 2160,
+        url: "/brand/og-image.png",
+        width: 1200,
+        height: 630,
         alt: "ALBRACHAR Brand Identity",
       },
     ],
@@ -64,7 +82,7 @@ export const metadata: Metadata = {
     title: "ALBRACHAR | Software Engineering, AI & Digital Solutions",
     description:
       "Building technology. Empowering businesses. Creating the future.",
-    images: ["/brand/albrachar-brand-sheet-4k.png"],
+    images: ["/brand/og-image.png"],
   },
 };
 
@@ -89,6 +107,8 @@ export default async function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-white text-[#0A194E]">
+        <OrganizationSchema />
+        <ScrollOrbit3D />
         <LenisProvider>
           <SiteHeader services={navServices} />
           <main className="flex-1">{children}</main>

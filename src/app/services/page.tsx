@@ -13,6 +13,8 @@ export const metadata: Metadata = {
   title: "Services & Capabilities | ALBRACHAR",
   description:
     "Explore ALBRACHAR's 12 core capabilities across Software & Web Development, AI Solutions, Enterprise ERP/CRM, and Digital Growth.",
+  alternates: { canonical: "/services" },
+  openGraph: { url: "/services" },
 };
 
 const categoryGroups = [

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { rateLimit, assertSameOrigin, readJsonBody } from "@/lib/rate-limit";
 import { z } from "zod";
 import {
   fallbackServices,
@@ -26,7 +27,7 @@ COMPANY OVERVIEW:
 - Tagline: "Building technology. Empowering businesses. Creating the future." / "Engineering Intelligence. Empowering Innovation."
 - Headquarters: Gujrat, Punjab, Pakistan
 - Contact Email: contact@albrachar.dev
-- Website: https://albrachar-dev.vercel.app (Consultation form at /contact)
+- Website: ${process.env.NEXT_PUBLIC_SITE_URL || "https://albrachar.dev"} (Consultation form at /contact)
 
 FOUNDING LEADERSHIP:
 ${fallbackTeamMembers
@@ -69,8 +70,13 @@ function fallbackReply(userText: string): string {
 }
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request, "chat", 10, 60_000);
+  if (limited) return limited;
+  const originError = assertSameOrigin(request);
+  if (originError) return originError;
   try {
-    const body = await request.json();
+    const { body, error } = await readJsonBody(request, 32_768);
+    if (error) return error;
     const parsed = chatRequestSchema.safeParse(body);
 
     if (!parsed.success) {
@@ -88,18 +94,21 @@ export async function POST(request: Request) {
       return NextResponse.json({ reply: fallbackReply(latestUserMsg) });
     }
 
-    const contents = parsed.data.messages.map((m) => ({
-      role: m.role === "assistant" ? "model" : "user",
-      parts: [{ text: m.text }],
-    }));
+    // Only forward user turns: client-supplied "assistant" history can be
+    // forged for prompt injection, so it never reaches the model.
+    const contents = parsed.data.messages
+      .filter((m) => m.role === "user")
+      .slice(-10)
+      .map((m) => ({ role: "user", parts: [{ text: m.text }] }));
 
     const res = await fetch(
-      `https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent?key=${encodeURIComponent(
-        apiKey
-      )}`,
+      "https://generativelanguage.googleapis.com/v1beta/models/gemini-flash-latest:generateContent",
       {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          "x-goog-api-key": apiKey,
+        },
         body: JSON.stringify({
           systemInstruction: {
             parts: [{ text: systemPrompt }],

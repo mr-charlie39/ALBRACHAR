@@ -48,7 +48,7 @@ export function LeadershipPreviewSection({
         className="pointer-events-none absolute top-8 left-8 hidden h-20 w-20 opacity-20 lg:block"
         style={{
           backgroundImage:
-            "radial-gradient(#0A24B5 1.5px, transparent 1.5px)",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%230A24B5'/%3E%3C/svg%3E\")",
           backgroundSize: "10px 10px",
         }}
       />
@@ -57,7 +57,7 @@ export function LeadershipPreviewSection({
         className="pointer-events-none absolute bottom-10 right-8 hidden h-20 w-20 opacity-20 lg:block"
         style={{
           backgroundImage:
-            "radial-gradient(#0A24B5 1.5px, transparent 1.5px)",
+            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10'%3E%3Ccircle cx='1.5' cy='1.5' r='1.5' fill='%230A24B5'/%3E%3C/svg%3E\")",
           backgroundSize: "10px 10px",
         }}
       />

@@ -4,6 +4,8 @@ import { SectionShell } from "@/components/ui/section-shell";
 export const metadata: Metadata = {
   title: "Terms of Service | ALBRACHAR",
   description: "Terms of Service for ALBRACHAR.",
+  alternates: { canonical: "/terms" },
+  openGraph: { url: "/terms" },
 };
 
 export default function TermsPage() {

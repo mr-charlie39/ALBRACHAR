@@ -22,6 +22,8 @@ export const metadata: Metadata = {
   title: "Industries We Serve | ALBRACHAR",
   description:
     "How ALBRACHAR engineers software, AI, and ERP systems for Startups, Retail, Healthcare, Manufacturing, Education, and Professional Services.",
+  alternates: { canonical: "/industries" },
+  openGraph: { url: "/industries" },
 };
 
 const sectors = [

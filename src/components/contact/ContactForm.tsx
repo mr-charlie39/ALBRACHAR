@@ -8,35 +8,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCircle2, Loader2, AlertCircle, Send } from "lucide-react";
 import {
   contactFormSchema,
+  serviceOptions,
+  budgetOptions,
   type ContactFormValues,
 } from "@/lib/validations/contact";
 
-const serviceOptions = [
-  "Website & Web Application Development",
-  "Mobile App Development",
-  "AI Solutions & AI Agent Development",
-  "Business Process Automation",
-  "ERP & CRM Development",
-  "UI/UX & Product Design",
-  "Cloud Solutions & DevOps",
-  "Search Engine Optimization (SEO)",
-  "Digital Marketing & Social Media Management",
-  "B2B Lead Generation & Sales Automation",
-  "Branding & Graphic Design",
-  "Video Editing & Motion Graphics",
-];
-
-const budgetOptions = [
-  "Under $2,500",
-  "$2,500 – $7,500",
-  "$7,500 – $20,000",
-  "$20,000+",
-  "Not sure yet / Need scoping",
-];
 
 export function ContactForm() {
   const searchParams = useSearchParams();
-  const initialService = searchParams.get("service") ?? "";
+  const rawService = searchParams.get("service") ?? "";
+  const initialService = ((serviceOptions as readonly string[]).includes(rawService)
+    ? rawService
+    : "") as ContactFormValues["serviceInterest"];
   const [serverError, setServerError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 

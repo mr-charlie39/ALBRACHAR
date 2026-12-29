@@ -10,6 +10,7 @@ export function OrganizationSchema() {
     description:
       "Software engineering, AI systems, enterprise ERP/CRM, and digital growth agency headquartered in Gujrat, Punjab, Pakistan.",
     email: "contact@albrachar.dev",
+    sameAs: ["https://www.linkedin.com/company/albrachar"],
     address: {
       "@type": "PostalAddress",
       addressLocality: "Gujrat",
@@ -35,10 +36,24 @@ export function OrganizationSchema() {
     ],
   };
 
+  const websiteSchema = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: "ALBRACHAR",
+    url: siteUrl,
+    publisher: { "@type": "Organization", name: "ALBRACHAR", url: siteUrl },
+  };
+
   return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+      />
+    </>
   );
 }
