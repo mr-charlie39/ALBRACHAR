@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import {
   MapPin,
   Mail,
@@ -15,7 +16,6 @@ import {
   Check,
 } from "lucide-react";
 import { SharpIcon3D } from "@/components/ui/SharpIcon3D";
-import { Logo3D } from "@/components/ui/Logo3D";
 
 function LinkedInGlyph({ className }: { className?: string }) {
   return (
@@ -153,26 +153,14 @@ export function SiteFooter() {
           <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
             {/* Col 1: Brand, Tagline & Social Icons */}
             <div className="space-y-5 lg:col-span-3">
-              <Link
-                href="/"
-                className="group inline-flex items-center gap-3.5"
-                aria-label="ALBRACHAR Home"
-              >
-                <Logo3D
-                  size={64}
-                  variant="plate"
-                  rings={false}
-                  scrollLinked
-                  decorative
+              <Link href="/" className="inline-block">
+                <Image
+                  src="/brand/albrachar-logo-horizontal-dark-transparent.svg"
+                  alt="ALBRACHAR"
+                  width={176}
+                  height={36}
+                  className="h-8 w-auto"
                 />
-                <span className="flex flex-col leading-none">
-                  <span className="font-heading text-xl font-bold tracking-[0.16em] text-white transition-colors group-hover:text-[#00D4C8]">
-                    ALBRACHAR
-                  </span>
-                  <span className="mt-1.5 font-mono text-[9px] font-semibold uppercase tracking-[0.28em] text-[#94A3B8]">
-                    Building Technology
-                  </span>
-                </span>
               </Link>
               <p className="text-sm leading-relaxed text-[#94A3B8]">
                 Building technology. Empowering businesses. Creating the future.

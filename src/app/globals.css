@@ -119,80 +119,6 @@ pre,
   animation-play-state: paused;
 }
 
-/* 3D Logo (Logo3D component) — flat colours, no gradients */
-@keyframes logo3d-float {
-  0%,
-  100% {
-    transform: translateY(0) rotateX(4deg) rotateY(-9deg);
-  }
-  50% {
-    transform: translateY(-10px) rotateX(-2deg) rotateY(9deg);
-  }
-}
-
-@keyframes logo3d-ring-spin {
-  from {
-    transform: rotateX(72deg) rotateZ(0deg);
-  }
-  to {
-    transform: rotateX(72deg) rotateZ(360deg);
-  }
-}
-
-@keyframes logo3d-ring-spin-rev {
-  from {
-    transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg);
-  }
-  to {
-    transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg);
-  }
-}
-
-@keyframes logo3d-shadow-pulse {
-  0%,
-  100% {
-    transform: translateX(-50%) scaleX(1);
-    opacity: 0.22;
-  }
-  50% {
-    transform: translateX(-50%) scaleX(0.78);
-    opacity: 0.13;
-  }
-}
-
-@keyframes logo3d-sway {
-  0%,
-  100% {
-    transform: rotateY(-14deg) rotateX(4deg);
-  }
-  50% {
-    transform: rotateY(14deg) rotateX(-4deg);
-  }
-}
-
-.logo3d-float {
-  animation: logo3d-float 6s ease-in-out infinite;
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.logo3d-ring {
-  animation: logo3d-ring-spin 14s linear infinite;
-}
-
-.logo3d-ring-rev {
-  animation: logo3d-ring-spin-rev 20s linear infinite;
-}
-
-.logo3d-shadow {
-  animation: logo3d-shadow-pulse 6s ease-in-out infinite;
-}
-
-.animate-logo3d-sway {
-  animation: logo3d-sway 5s ease-in-out infinite;
-  transform-style: preserve-3d;
-}
-
 /* Focus Ring Standard */
 :focus-visible {
   outline: 2px solid var(--color-primary);
@@ -210,12 +136,7 @@ pre,
     transition-duration: 0.01ms !important;
   }
   .animate-marquee-left,
-  .animate-marquee-right,
-  .logo3d-float,
-  .logo3d-ring,
-  .logo3d-ring-rev,
-  .logo3d-shadow,
-  .animate-logo3d-sway {
+  .animate-marquee-right {
     animation: none !important;
   }
   [data-parallax],

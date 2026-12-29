@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   ChevronDown,
@@ -18,7 +19,6 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { SharpIcon3D } from "@/components/ui/SharpIcon3D";
-import { Logo3D } from "@/components/ui/Logo3D";
 import { MobileNavDrawer } from "./MobileNavDrawer";
 
 export interface NavServiceItem {
@@ -142,18 +142,17 @@ export function SiteHeader({ services }: { services: NavServiceItem[] }) {
         <div className="mx-auto flex h-full max-w-[1340px] items-center justify-between px-5 sm:px-8 lg:px-14">
           <Link
             href="/"
-            className="group flex items-center gap-2.5 focus-visible:rounded-md"
+            className="flex items-center gap-2 focus-visible:rounded-md"
             aria-label="ALBRACHAR Home"
           >
-            <Logo3D size={42} rings={false} float={false} priority decorative />
-            <span className="flex flex-col leading-none">
-              <span className="font-heading text-[19px] font-bold tracking-[0.16em] text-[#0A194E] transition-colors group-hover:text-[#0A24B5]">
-                ALBRACHAR
-              </span>
-              <span className="mt-1 hidden font-mono text-[8.5px] font-semibold uppercase tracking-[0.28em] text-[#475569] sm:block">
-                Building Technology
-              </span>
-            </span>
+            <Image
+              src="/brand/albrachar-logo-horizontal-light.svg"
+              alt="ALBRACHAR"
+              width={180}
+              height={36}
+              priority
+              className="h-8 w-auto sm:h-9"
+            />
           </Link>
 
           <nav

@@ -3,7 +3,6 @@ import { Suspense } from "react";
 import { Mail, MapPin, Clock } from "lucide-react";
 import { SectionShell } from "@/components/ui/section-shell";
 import { ContactForm } from "@/components/contact/ContactForm";
-import { Logo3D } from "@/components/ui/Logo3D";
 
 export const metadata: Metadata = {
   title: "Contact & Consultation | ALBRACHAR",
@@ -17,7 +16,7 @@ export default function ContactPage() {
   return (
     <>
       <section className="bg-[var(--color-bg)] bg-tech-grid pt-[132px] pb-16 sm:pt-[152px] sm:pb-20">
-        <div className="mx-auto flex max-w-[1340px] items-center justify-between gap-10 px-5 sm:px-8 lg:px-14">
+        <div className="mx-auto max-w-[1340px] px-5 sm:px-8 lg:px-14">
           <div className="max-w-3xl space-y-4">
             <span className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent)]">
               START A CONVERSATION
@@ -29,9 +28,6 @@ export default function ContactPage() {
               Share your operational challenge, product idea, or engineering
               timeline. Our founding team reviews every submission directly.
             </p>
-          </div>
-          <div className="hidden shrink-0 pr-4 lg:block">
-            <Logo3D size={144} scrollLinked decorative />
           </div>
         </div>
       </section>

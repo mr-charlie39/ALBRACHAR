@@ -6,7 +6,6 @@ import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, ChevronDown, Sparkles } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { EngineeringCanvas } from "./EngineeringCanvas";
-import { Logo3D } from "@/components/ui/Logo3D";
 
 const rotatingKeywords = [
   "Empowering Innovation.",
@@ -140,21 +139,8 @@ export function HeroSection() {
           </div>
 
           {/* Right: Interactive Brochure Engineering Canvas */}
-          <motion.div
-            {...fadeUp(0.2)}
-            className="relative min-w-0 lg:col-span-6"
-          >
+          <motion.div {...fadeUp(0.2)} className="min-w-0 lg:col-span-6">
             <EngineeringCanvas />
-            {/* Animated 3D logo badge overlapping the canvas corner */}
-            <div className="absolute -bottom-8 -left-4 z-10 hidden sm:block lg:-left-10">
-              <Logo3D
-                size={128}
-                variant="plate"
-                scrollLinked
-                priority
-                decorative
-              />
-            </div>
           </motion.div>
         </div>
       </div>
